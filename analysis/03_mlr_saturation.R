@@ -25,6 +25,11 @@ mld4 <- read.csv("archive/data/raw/Raimondi_MLD_S2.csv", header = F)
 names(mld4) <- c("yr","mld")
 
 sat_f12_obs <- get_lsw_f12sat(f12)
+#compare with raminondis dititiszed data
+# sat_dig <- read.csv("archive/data/raw/Raimondi_obs_f12_sat_Fig2.csv")
+# plot(sat_dig$yr,sat_dig$obs_f12_sat, ylim = c(40,110))
+# points(sat_f12_obs$yr,sat_f12_obs$f12_sat, col = "blue")
+
 f12_dt <- get_df12_dt(atm_f12)
 mld <- read.csv("archive/data/raw/mld_Fig4_Yashayaev2024.csv")
 mld$yr <- floor(mld$x)
@@ -50,4 +55,4 @@ plot(f$yr,f$f12_sat_mod, ylim = c(30,110))
 points(d$yr,d$f12_sat, col = "blue")
 points(f$yr,f$const_sat,col = "green")
 
-write.csv(f,"data/processed/tv_f12_saturation.csv")
+write.csv(f,"data/intermed/tv_f12_saturation.csv")

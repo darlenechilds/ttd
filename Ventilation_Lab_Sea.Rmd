@@ -1,0 +1,124 @@
+---
+title: "Ventilation of the Labrador Sea (1992–2026): Trends in Water Mass Age, Anthropogenic Carbon, and Apparent Oxygen Utilization"
+author: "childs"
+date: "`r Sys.Date()`"
+output: html_document
+---
+
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  dev = "png",
+  echo = FALSE, warning=FALSE, message=FALSE
+  
+)
+```
+
+## Introduction
+Ventilation is the process of transporting atmospheric gases from the surface into the deep ocean.  Ventilation in the Labrador Sea occurs through wintertime deep convection.  Atmospheric cooling of the surface waters, increases the density and surface waters sink entraining high concentrations of oxygen, sulphur hexafluoride (SF$_6$), dichlorodifluoromethane (CFC-12) and other atmospheric gases into the interior ocean.  Newly formed Labrador Sea water (LSW) exits the Labrador sea through the Labrador current that flows southward along the Canadian continental shelves and the deep western boundary current (DWBC) that occupies the sub-surface.  This current flows anticlockwise along the eastern bank of Greenland (from Irminger basin), follows the bathemetry of the Labrador sea basin and continues southward long the western side of the Labrador basin, exporting dense, oxygen rich LSW towards the subtropics.  This current contributes to the lower limb of the Atlantic Meridonal overturning circulation (AMOC) (Handmann er al., 2018).  Recent studies (Guo et al., 2024, Koman et al., 2024), conclude that both the AMOC and ventilation has declined in the North Atlantic as a result of climate change.  Further, water mass ages, defined as the last time a parcel of water was in contact with the atmosphere, computed using transient tracer measurements have increased due to lack of ventilation.  Decreasing ventilation rates, decreases uptake of atmospheric oxygen where 40-70 % is consumed downstream (Koelling et al., 2022).   
+
+The Bedford Institute of Oceanography (BIO)/Department of Fisheries and Oceans (DFO) have maintained a important WOCE/CLIVAR/GOSHIP transect line (AR7W) since 1992.  Expeditions occur primarily in May in an attempt to capture the end of the wintertime deep convection.  Hydrographic, chemical and biological parameters are collected as part of the Atlantic Offshore Monitoring program (AZOMP).  This report presents observations of SF$_6$, CFC-12 and oxygen along with derived ventilation metrics, water mass ages (gamma), anthropogenic carbon (C$_{ant}$) uptake and apparent oxygen utilization rates (AOUR; a measure of microbial consumption).  The derived ventilation metrics are estimated using the modified Inverse Gaussian time transit distribution (IR-TTD) method (Raimondi et al., 2023, Hall et al., 2002, 2004, Waugh et al., 2006).
+
+## Methods
+### Data sources
+The Ocean Carbon and Acidification Data System (OCADS) provided potential temperature, salinity, concentrations of anthropogenic transient tracers (SF$_6$, fmol/kg), CFC-12, pmol/kg), and the biogeochemical tracer (O$_2$, umol/kg) for the years 1992-2025, see appendix xx for a table with urls for each year (Jiang et al., 2004).  OCADS data undergoes a secondary quality control analsyis, data flagged 2 (good) were filtered and compiled. Secondary qc analysis for 2025 and 2026 datasets were conducted using the toolbox of Lauvset and Tanhua, 2015.  Atmospheric data (SF$_6$, CFC-12, CO$_2$) were obtained from NOAA Global Monitoring Labratory (Dutton and Hall 2024) for 1998 to 2026 and Bulister (2015) from 1936 to 2015.  A detailed description of CFC-12 and SF$_6$ measurements are found in Azetsu-Scott et al., 2005 and Punshon et al., 2016.  Winkler titrations of dissolved oxygen were obtained using the methods of Langdon 2010.  
+
+### Data Analysis
+
+The time transit distribution (TTD) represents the probability distribution of water parcels arriving at a given location.  The TTD accounts for the range of transit times resulting from both advective and mixing transport, rather than assuming all water has a single age.  The concentration of an inert tracer (ie. SF$_6$ or CFC-12) measured at a location, r and time, t, can be obtained by convolving the tracers surface history with the TTD; 
+$$
+c(\mathbf{r},t)=\int_0^\infty c_0(t-\tau)\,G(\tau)\,d\tau
+$$
+
+  
+where, $c_0(t-\tau)$ is the history of the tracer concentration at the surface in tau years before the time of observation, $t$, $c_O$ is the boundary condition (input function = atmospheric history).  The input function used the time varying saturation model from Raimondi et al., 2023.   The $G(\tau)$ can be estimated from CFC-12 and SF$_6$ measurements assuming that the TTD takes the shape of an Inverse Gaussian function:
+$$
+G(\tau)
+=
+\sqrt{\frac{\Gamma^3}{4\pi\Delta^2\tau^3}}
+\exp\left[
+-\frac{\Gamma(\tau-\Gamma)^2}
+{4\Delta^2\tau}
+\right]
+$$
+
+
+  
+  with a mean age ($\Gamma$) and a width ($\Delta$).  The ratio of $\Delta$/$\Gamma$ used in the calculations was 1.8 which has previously been determined for the North Atlantic by Guo et al,. 2024 and Raimondi et al., 2023. 
+  Anthropogenic carbon ($C_{ant}$) concentrations in the ocean interior are estimated using $G(\tau)$ for a given $\Delta$ and $\Gamma$, and surface history of $C_{ant}$, obtained from atmospheric CO$_2$ data and equilibrium constants (Waugh et al., 2006).  Equation 1 was then used to compute $C_{ant}$; 
+$$
+C_{ant}(\mathbf{r},t)=\int_0^\max C_{ant, 0}(t-\tau)\,G(\tau)\,d\tau
+$$
+  where; $C_{ant,0}(t)$ is the surface concentration of $C_{ant}$, and $G(\tau)$ is the distribution of ages obtained from the tracers. 
+  Column inventories for Cant were calculated for the central Labrador sea (Figure 1).  Cant concentrations were interpolated using objective mapping onto a standard grid (spatial resolution = 5km).  Gridded values of Cant were horizontally averaged for 5 m depth intervals to obtain an average Cant profile which was then integrated vertically to obtain column inventory (mol m$^{-2}$).
+$$
+I_{C_{ant}}=\int_0^\max C_{ant} * \rho * dz
+$$
+  where $I_{C_{ant}}$ is the column inventory for $C_{ant}$, $C_{ant}$ is in mol kg$^{-1}$, $\rho$ is the insitu density (kg m$^{-3}$), the integration used 5 meter bin invervals (dz). 
+  
+  Apparent oxygen utilization rate (AOUR) was calculated as;
+    AOUR = [O2$_{sat}$ - O2$_{observed}$]/$\Gamma$
+    where, $\Gamma$ is the mean age for the TTD found in equation 1. 
+    
+    
+## Results
+
+## Data and code access
+
+## References
+
+## Tables
+
+## Figures
+```{r Labrador Sea Chart, echo=FALSE}
+library(oce)
+library(ocedata)
+library(marmap)
+
+source("R/plot_lsw_chart.r")
+d <- read.csv("data/processed/ocads_clean_f12.csv")
+plot_lsw_chart(d)
+
+
+
+```
+
+
+
+```{r Measured Results, echo=FALSE}
+library(oce)
+source("R/plot_conc.r")
+
+par(mfrow = c(3,1), mar = c(3, 4, 2, 1) + 0.1)
+d <- read.csv("data/processed/ocads_clean_sf6.csv")
+plot_conc(d,"SF6")
+d <- read.csv("data/processed/ocads_clean_f12.csv")
+plot_conc(d,"CFC12")
+d <- read.csv("data/processed/ocads_clean_o2.csv")
+plot_conc(d,"OXYGEN")
+
+
+```
+
+```{r Column Inventories, echo=FALSE}
+source("R/deep_conv_yrs.r")
+d <- read.csv("data/results/col_inv_o2.csv")
+e <- read.csv("data/results/f12_cant_col_inv.csv")
+
+par(mfrow = c(1,2), mar = c(5, 4, 2, 1) + 0.1)
+
+plot(d$V1,d$V2, type = "b", pch = 16, 
+     xlab = "Year", ylim = c(1000,1200),
+     ylab = expression("Col. Inv.(mol m"^-2*")"),
+     main = expression("Labrador Sea " * O[2] * " Inventory"))
+deep_conv_yrs()
+
+plot(e$V1,e$V2, type = "b", pch = 17, ylim = c(100,200),
+     xlab = "Year",
+     ylab = "",
+     main = expression("Labrador Sea " * C[ant] * " Inventory"))
+deep_conv_yrs()
+
+```
+
+

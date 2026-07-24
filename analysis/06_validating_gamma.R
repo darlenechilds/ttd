@@ -9,8 +9,8 @@
 # ==========================================================
 library(oce)
 
-d_f12 <- read.csv("data/processed/f12_gamma.csv")
-d <- read.csv("data/processed/sf6_gamma.csv")
+d_f12 <- read.csv("data/results/f12_gamma.csv")
+d <- read.csv("data/results/sf6_gamma.csv")
 
 #get ar7w line/ centre
 d <- d[d$LATITUDE > 56 & d$LATITUDE < 60,]

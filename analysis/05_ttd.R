@@ -20,7 +20,7 @@ source("R/f12_plot_gamma.r")
 source("R/sf6_plot_gamma.r")
 
 # C_star - input to the system  
-cO<- read.csv("data/processed/recon_surf_history.csv")
+cO<- read.csv("data/intermed/recon_surf_history.csv")
 #approx function
 cO_fun_xeff_f12 <- approxfun(cO$f12_sat_model.yr, cO$f12_C_star_xeff, rule = 1)  
 cO_fun_xeff_sf6 <- approxfun(cO$f12_sat_model.yr, cO$sf6_C_star_xeff, rule = 1)  
@@ -37,7 +37,7 @@ sf6 <- estimate_gamma(d_sf6, "SF6")
 f12_plot_gamma(f12)
 sf6_plot_gamma(sf6)
 
-write.csv(f12, "data/processed/f12_gamma.csv", row.names = F)
-write.csv(sf6, "data/processed/sf6_gamma.csv", row.names = F)
+write.csv(f12, "data/results/f12_gamma.csv", row.names = F)
+write.csv(sf6, "data/results/sf6_gamma.csv", row.names = F)
 
 

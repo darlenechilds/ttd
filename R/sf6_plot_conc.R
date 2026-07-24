@@ -16,11 +16,12 @@
 #       get MLD data, TS data, currently using digitize data from IY2024
 # ==========================================================
 
- sf6_plot_conc <- function(sf6){
+ sf6_plot_conc <- function(d){
    
+   d$yr <- substr(d$DATE,1,4)
      
    # get lsw centre
-   d <- sf6[sf6$LATITUDE > 56 & sf6$LATITUDE < 60,]
+   d <- d[d$LATITUDE > 56 & d$LATITUDE < 60,]
    d <- d[d$LONGITUDE > -54.5 & d$LONGITUDE < -45,]
    
    # compute sigma2
@@ -40,14 +41,14 @@
    dsow_ave <- aggregate(SF6 ~ yr, data = dsow, FUN = mean)
    
    #plot each water mass
-   plot(surf_ave$yr,surf_ave$SF6, ylim = c(0, 4), pch = 16, type = "b", xlab = "Year", ylab = "SF6 (fmol kg-1)")
+   plot(surf_ave$yr,surf_ave$SF6, ylim = c(0, 4), xlim = c(1991,2026), pch = 16, type = "b", xlab = "Year", ylab = "SF6 (fmol kg-1)")
    points(lsw_int_ave$yr,lsw_int_ave$SF6, col = "blue", pch = 16, type = "b")
    points(neadw_ave$yr,neadw_ave$SF6, col = "darkgreen", pch = 16, type = "b")
    points(dsow_ave$yr,dsow_ave$SF6, col = "darkred", pch = 16, type = "b")
    
-   legend("bottomright",
+   legend("bottomleft",
           legend = c("Surface", "LSW intermediate", "NEADW", "DSOW"),
           col = c("black", "blue", "darkgreen", "darkred"),
-          pch = 16,
-          bty = "n")
+          pch = 16, 
+          bty = "n",cex = 0.75)
  }

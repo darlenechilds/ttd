@@ -7,8 +7,8 @@
 # ==========================================================
 get_2026_data <- function(tracer){
   
-  d <- read.csv("R:/Science/BIODataSvc/SRC/2020s/2026/JC291/BioChem/tracers/data/tracers.csv",stringsAsFactors = FALSE)
-  
+  # d <- read.csv("R:/Science/BIODataSvc/SRC/2020s/2026/JC291/BioChem/tracers/data/tracers.csv",stringsAsFactors = FALSE)
+  d <- read.csv("E:/A_docs/2026/2026_labsea/2026_labsea/tracers/reprocessing_16072026/DATA/tracers.csv",stringsAsFactors = FALSE)
   if (tracer == "f12") {
     
     s <- d[c("cruise_number","event","event","sample_id","date","time",

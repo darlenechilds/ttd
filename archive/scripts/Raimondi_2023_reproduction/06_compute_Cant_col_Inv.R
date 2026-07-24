@@ -15,7 +15,7 @@ lsw_sigma <- data.frame(
              36.842, 36.874, 36.860, 36.817, 36.823, 36.852, 36.850, 36.860,
              36.879, 36.896))
 
-yr <- 2004
+yr <- 2006
 
 sigma_cut <- lsw_sigma$sigma2[lsw_sigma$year == yr]
 
@@ -31,7 +31,7 @@ d$rho <- swRho(d$CTDSAL,d$theta,d$CTDPRS)
 
 # interpolate Cant profiles in lsw centre
 fit <- Tps(x = cbind(d$LATITUDE, d$CTDPRS),Y = d$Cant)
-grid <- expand.grid(lat = seq(56.1,60,by=0.05), depth = seq(0,1300,by=5))
+grid <- expand.grid(lat = seq(56.1,60,by=0.05), depth = seq(0,3600,by=5))
 grid$Cant_map <- predict(fit,cbind(grid$lat, grid$depth))
 z.matrix <- matrix(grid$Cant_map,nrow = length(unique(grid$lat)),ncol = length(unique(grid$depth)))
 
@@ -49,6 +49,16 @@ filled.contour(
   z = z.matrix,
   
   ylim = rev(range(unique(grid$depth))),
+  # color.palette = colorRampPalette(c("white", "black")),
+  # color.palette = cividis,
+  # color.palette = colorRampPalette(c("navy", "lightblue", "white", "orange", "yellow")),
+  color.palette = colorRampPalette(c(
+    "#00204D",
+    "#2C5C85",
+    "#5E8C8A",
+    "#8DAA8A",
+    "#C7C08A"
+  )),
   
   xlab = "Latitude",
   ylab = "Depth (m)",
@@ -70,13 +80,13 @@ filled.contour(
 # )
 
 
-Cant_mean <- colMeans(z.matrix, na.rm=TRUE)
+Cant_mean <- colMeans(z.matrix, na.rm=TRUE)/1e6
 rho_mean  <- colMeans(rho.matrix, na.rm=TRUE)
-dz <- 10
+dz <- 5
 
 inventory <- sum(Cant_mean * rho_mean * dz,  na.rm = TRUE)
 
-inventory/1e6
+inventory
 
 #plot mean Cant profile
 depths <- sort(unique(grid$depth))

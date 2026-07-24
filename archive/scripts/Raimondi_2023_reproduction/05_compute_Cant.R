@@ -76,5 +76,5 @@ neadw <- d[d$year == yr &
              d$sigma2 > 36.965 & d$sigma2 < 37.04, ]
 
 mean(neadw$Cant)
-
+fn <- paste("archive/data/processed/Cant_",yr,".csv", sep = "")
 write.csv(d,fn, row.names = F)

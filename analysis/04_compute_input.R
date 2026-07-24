@@ -16,7 +16,7 @@
 source("R/f12_solubility.r")
 source("R/sf6_solubility.r")
 
-f12_sat_model <- read.csv("data/processed/tv_f12_saturation.csv")  #includes f12 atm mixing ratios1
+f12_sat_model <- read.csv("data/intermed/tv_f12_saturation.csv")  #includes f12 atm mixing ratios1
 
 sf6_atm <- read.csv("data/processed/noaa_sf6_atm.csv")
 #to match yrs with f12
@@ -61,4 +61,4 @@ sf6_C_star_xeff <- sf6_F*sf6_p_atm_xeff*1e15  #fmol per kg
 
 d <- cbind.data.frame(f12_sat_model$yr,f12_C_star_xeff, sf6_C_star_xeff)
 
-write.csv(d,"data/processed/recon_surf_history.csv", row.names = F)
+write.csv(d,"data/intermed/recon_surf_history.csv", row.names = F)

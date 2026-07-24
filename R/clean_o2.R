@@ -39,12 +39,11 @@ clean_o2 <- function(d) {
   # add 1997 back in
   d <- rbind.data.frame(d,d2)
   
-  #outliers found while looking at central Labrador sea
-  #2012
+  #outliers found while qcing 
+  d <- d[!d$SAMPNO %in% c(515663, 515743, 515743, 516052, 516091, 516088, 516127, 516358),]
+  d <- d[!d$SAMPNO %in% c(498832, 498834, 498836, 498837, 498839, 498841, 498842, 498844, 498846,
+                          498849, 498850, 498851, 498854, 498853),]
   d <- d[!d$SAMPNO %in% c(380640, 380234),]
-  
-  #2018
-  d <- d[!d$SAMPNO %in% c(),]
   
   
   

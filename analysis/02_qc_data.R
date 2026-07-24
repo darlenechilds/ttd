@@ -11,19 +11,28 @@ library(oce)
 source("R/f12_plot_conc.r")
 source("R/sf6_plot_conc.r")
 
+
 d <- read.csv("data/processed/ocads_clean_f12.csv")
 d$yr <- substr(d$DATE,1,4)
 d$theta <- swTheta(d$CTDSAL,d$CTDTMP,d$CTDPRS,referencePressure = 0)
 d$sigma2 <- swSigma2(d$CTDSAL,d$theta,d$CTDPRS)
 
-plot(d$CFC12,-d$CTDPRS)
-
+# plot(d$CFC12,-d$CTDPRS)
 f12_plot_conc(d)
+
+#look at yearly labsea, 2022, 2023 needed attention... calibration error
+d_yr <- d[d$yr==2023,]
+d_yr <- d_yr[d_yr$LATITUDE>50,]
+plot(d_yr$LONGITUDE,d_yr$LATITUDE)
+# write.csv(d_yr,"E:/A_docs/2022/2022_labsea_AZOMP/DATA/2022_AT4805/2022_AT4805/fr_ocads.csv" )
+write.csv(d_yr,"E:/A_docs/2023/2023_LabSea/2023_car2023537/fr_ocads.csv" )
+
+
 
 # look at neadw
 neadw <- d[which(d$LATITUDE > 56 & d$LATITUDE <60),]
 neadw <- neadw[which(neadw$sigma2 > 36.965 & neadw$sigma2 < 37.015),]
-neadw_yr <- neadw[neadw$yr==2025,]
+neadw_yr <- neadw[neadw$yr==2023,]
 plot(neadw$CFC12,-neadw$CTDPRS)
 points(neadw_yr$CFC12,-neadw_yr$CTDPRS, col = "red", pch = 16)
 # plot(neadw$LONGITUDE,neadw$LATITUDE)
@@ -37,19 +46,19 @@ plot(d$CFC12,-d$CTDPRS)
 d$yr <- substr(d$DATE,1,4)
 uyear <- as.numeric(unique(d$yr))
 
-i <- uyear[26]
+i <- uyear[22]
 for (i in uyear){
   e <- d[d$yr==i,]
   plot(e$CFC12,-e$CTDPRS, pch = 16, main = i, xlim = c(0,4))
   
 }
 
-# 2026
+# look at profiles within years
 ustn <- unique(e$CASTNO)
 j <- ustn[8]
 for (j in ustn){
   f <- e[e$CASTNO==j,]
-  plot(f$SF6,-f$CTDPRS,pch = 16, main = j, xlim = c(0,4))
+  plot(f$CFC12,-f$CTDPRS,pch = 16, main = j, xlim = c(0,4))
 }
 
 
@@ -60,11 +69,11 @@ d$yr <- substr(d$DATE,1,4)
 uyear <- as.numeric(unique(d$yr))
 d$theta <- swTheta(d$CTDSAL,d$CTDTMP,d$CTDPRS,referencePressure = 0)
 d$sigma2 <- swSigma2(d$CTDSAL,d$theta,d$CTDPRS)
-sf6_plot_conc(d)
+plot_conc(d,tracer = "SF6")
 
 unique(d$EXPOCODE)
 plot(d$SF6,-d$CTDPRS)
-
+sf6_plot_conc(d)
 # look at neadw
 neadw <- d[which(d$LATITUDE > 56 & d$LATITUDE <60),]
 neadw <- neadw[which(neadw$sigma2 > 36.965 & neadw$sigma2 < 37.015),]
@@ -106,28 +115,17 @@ for (j in ustn){
 
 #  o2 ###################################################################
 d <- read.csv("data/processed/ocads_clean_o2.csv")
-d$yr <- substr(d$DATE,1,4)
-d <- d[order(d$yr),]
-uyear <- as.numeric(unique(d$yr))
-d$theta <- swTheta(d$CTDSAL,d$CTDTMP,d$CTDPRS,referencePressure = 0)
-d$sigma2 <- swSigma2(d$CTDSAL,d$theta,d$CTDPRS)
-
-unique(d$EXPOCODE)
+source("R/o2_plot_conc.r")
 plot(d$OXYGEN,-d$CTDPRS)
-
-# look at neadw
-neadw <- d[which(d$LATITUDE > 56 & d$LATITUDE <60),]
-neadw <- neadw[which(neadw$sigma2 > 36.965 & neadw$sigma2 < 37.015),]
-
-plot(neadw$OXYGEN,-neadw$CTDPRS)
-plot(neadw$LONGITUDE,neadw$LATITUDE)
+o2_plot_conc(d)
+d$yr <- substr(d$DATE,1,4)
 
 # look at lsw centre
 d <- d[d$LATITUDE > 56 & d$LATITUDE < 60,]
 d <- d[d$LONGITUDE > -54.5 & d$LONGITUDE < -45,]
 plot(d$LONGITUDE,d$LATITUDE)
-
-i <- uyear[26]
+uyear <- as.numeric(unique(d$yr))
+i <- uyear[27]
 for (i in uyear){
   e <- d[d$yr==i,]
   plot(e$OXYGEN,-e$CTDPRS, pch = 16, main = i, xlim = c(170,450))
@@ -135,9 +133,9 @@ for (i in uyear){
 }
 
 # stns within yr
-ustn <- unique(e$STNNBR)
-j <- ustn[1]
+ustn <- unique(e$CASTNO)
+j <- ustn[15]
 for (j in ustn){
-  f <- e[e$STNNBR==j,]
+  f <- e[e$CASTNO==j,]
   plot(f$OXYGEN,-f$CTDPRS,pch = 16, main = j, xlim = c(170,450), ylim = c(-3600, 0))
 }
