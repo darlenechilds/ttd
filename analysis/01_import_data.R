@@ -41,33 +41,34 @@ d <- readRDS("data/processed/ocads.rds")
 }
 
 # #get/clean O2 data
-o2 <- clean_o2(d)
+# o2 <- clean_o2(d)
 
 #get/clean tracer data
 f12 <- clean_tracer_cfc12(d)
 sf6 <- clean_tracer_sf6(d)
 
 #add 2026 data from SRC and add to datafile
-# f12_2026 <- get_2026_data("f12")
-# sf6_2026 <- get_2026_data("sf6")
-# f12 <- rbind(f12,f12_2026)
-# sf6 <- rbind(sf6,sf6_2026)
+f12_2026 <- get_2026_data("f12")
+sf6_2026 <- get_2026_data("sf6")
+f12 <- rbind(f12,f12_2026)
+sf6 <- rbind(sf6,sf6_2026)
 
 #get/clean carbon data
-ta <- clean_carbon_ta(d)
-tic <- clean_carbon_tic(d)
+# ta <- clean_carbon_ta(d)
+# tic <- clean_carbon_tic(d)
 
 #atmospheric histories
-sf6_atm <- get_noaa_atm_sf6()
-f12_atm <- get_noaa_atm_f12()
-pco2_atm <- read.csv("https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_annmean_gl.csv", stringsAsFactors = F, skip = 37)
+# sf6_atm <- get_noaa_atm_sf6()
+# f12_atm <- get_noaa_atm_f12()
+# pco2_atm <- read.csv("https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_annmean_gl.csv", stringsAsFactors = F, skip = 37)
 
 #save datasets
-write.csv(o2,"data/processed/ocads_clean_o2.csv", row.names = F)
+# write.csv(o2,"data/processed/ocads_clean_o2.csv", row.names = F)
 write.csv(f12,"data/processed/ocads_clean_f12.csv", row.names = F)
 write.csv(sf6,"data/processed/ocads_clean_sf6.csv", row.names = F)
-write.csv(ta,"data/processed/ocads_clean_ta.csv", row.names = F)
-write.csv(tic,"data/processed/ocads_clean_tic.csv", row.names = F)
-write.csv(f12_atm,"data/processed/noaa_f12_atm.csv", row.names = F)
-write.csv(sf6_atm,"data/processed/noaa_sf6_atm.csv", row.names = F)
-write.csv(pco2_atm,"data/processed/noaa_pco2_atm.csv", row.names = F)
+# write.csv(ta,"data/processed/ocads_clean_ta.csv", row.names = F)
+# write.csv(tic,"data/processed/ocads_clean_tic.csv", row.names = F)
+# write.csv(f12_atm,"data/processed/noaa_f12_atm.csv", row.names = F)
+# write.csv(sf6_atm,"data/processed/noaa_sf6_atm.csv", row.names = F)
+# write.csv(pco2_atm,"data/processed/noaa_pco2_atm.csv", row.names = F)
+

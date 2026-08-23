@@ -6,7 +6,7 @@
 # names, and return one combined data frame.
 #
 # Returns:
-#   tibble containing all OCADS observations
+#   dataframe containing all OCADS observations
 # ==========================================================
 read_ocads_file <- function(url) {
   

@@ -15,7 +15,7 @@ source("R/compute_pco2_input.r")
 library(zoo)
 library(seacarb)
 
-d <- read.csv("data/results/f12_gamma.csv")  
+d <- read.csv("data/results/sf6_gamma.csv")  
 co2_atm <- read.csv("data/processed/noaa_pco2_atm.csv", stringsAsFactors = F)
 e <- get_IYs_TS()
 
@@ -47,8 +47,8 @@ for (j in uyr){
 
 #verify with LR2023
 lr <- read.csv("archive/data/processed/Cant_2006.csv")
-s2006 <- s[s$yr==2006,]
+s_yr <- s[s$yr==2006,]
 plot(lr$Cant,-lr$CTDPRS)
-points(s2006$Cant,-s2006$CTDPRS, col = "red")
+points(s_yr$Cant,-s_yr$CTDPRS, col = "red")
 
-write.csv(s, "data/results/f12_cant.csv", row.names = F)
+write.csv(s, "data/results/sf6_cant.csv", row.names = F)

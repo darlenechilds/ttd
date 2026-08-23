@@ -17,20 +17,23 @@
      tracer,
      "SF6"    = expression(SF[6]~"(fmol kg"^{-1}*")"),
      "CFC12"  = expression("CFC-12 (pmol kg"^{-1}*")"),
-     "OXYGEN" = expression(O[2]~"(µmol kg"^{-1}*")")
-   )
+     "OXYGEN" = expression(O[2]~"(µmol kg"^{-1}*")"), 
+     # "AOUR"  = expression(AOUR~"(µmol kg"^{-1} yr^{-1}*")")
+     "AOUR" = expression(AOUR ~ "(" * mu * "mol kg"^{-1} ~ "yr"^{-1} * ")")
+     )
    
    ylim <- switch(
      tracer,
      "SF6"    = c(0, 4),
      "CFC12"  = c(0, 4),
-     "OXYGEN" = c(250, 350)
+     "OXYGEN" = c(250, 350),
+     "AOUR" = c(-25, 25)
    )
    
    d$yr <- substr(d$DATE,1,4)
    
    # o2 data limited during the covid 2020 mission
-   if (tracer == "OXYGEN") {
+   if (tracer %in% c("OXYGEN", "AOUR")) {
      d <- d[d$yr != "2020", ]
    }
      
@@ -56,22 +59,17 @@
    dsow_ave <- aggregate(reformulate("yr", response = tracer), data = dsow, FUN = mean)
    
    
+   
+   
    #plot each water mass
    plot(surf_ave$yr,surf_ave[[tracer]], ylim = ylim, xlim = c(1991,2026), pch = 16, type = "b", xlab = "Year", ylab = ylab)
-   rect(xleft = 1989,ybottom = par("usr")[3],xright = 1995,
-     ytop = par("usr")[4],col = rgb(0.8, 0.8, 0.8, 0.4),border = NA)
-   rect(xleft = 2007.9,ybottom = par("usr")[3],xright = 2008.9,
-        ytop = par("usr")[4],col = rgb(0.8, 0.8, 0.8, 0.4),border = NA)
-   rect(xleft = 2014,ybottom = par("usr")[3],xright = 2020,
-        ytop = par("usr")[4],col = rgb(0.8, 0.8, 0.8, 0.4),border = NA)
-   rect(xleft = 2021.9,ybottom = par("usr")[3],xright = 2022.9,
-        ytop = par("usr")[4],col = rgb(0.8, 0.8, 0.8, 0.4),border = NA)
+   deep_conv_yrs()
    
    points(lsw_int_ave$yr,lsw_int_ave[[tracer]], col = "blue", pch = 16, type = "b")
    points(neadw_ave$yr,neadw_ave[[tracer]], col = "darkgreen", pch = 16, type = "b")
    points(dsow_ave$yr,dsow_ave[[tracer]], col = "darkred", pch = 16, type = "b")
    
-   if (tracer == "SF6") {
+   if (tracer %in% c("SF6","OXYGEN", "AOUR")) {
      
    legend("bottomleft",
           legend = c("Surface", "LSW intermediate", "NEADW", "DSOW"),
@@ -80,3 +78,5 @@
           bty = "n",cex = 0.75)
    }
  }
+ 
+ 

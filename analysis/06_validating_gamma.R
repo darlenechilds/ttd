@@ -24,9 +24,9 @@ d <- merge(d,d_f12,by = "SAMPNO", all.x = T)
 ind <- which(is.na(d$yr.y))
 d <- d[-ind,]
 
-#suspecting 2024 f12 data...
-# d_yr <- which(d$yr.y==2024)
-# d <- d[-d_yr,]
+#suspecting 2025 f12 data...
+# d_yr <- which(d$yr.y==2025)
+# d <- d[d_yr,]
 
 plot(d$Gamma.y,d$Gamma.x, ylim = c(0, 200), xlim = c(0, 200),
      xlab = "CFC-12 Age (years)",

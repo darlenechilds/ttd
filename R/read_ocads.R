@@ -6,7 +6,7 @@
 # names, and return one combined data frame.
 #
 # Returns:
-#   tibble containing all OCADS observations
+#   dataset containing all OCADS observations
 # ==========================================================
 
 

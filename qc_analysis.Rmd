@@ -1,0 +1,43 @@
+---
+title: "QC analysis"
+author: "childs"
+date: "`r Sys.Date()`"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, warning = FALSE, message = FALSE)
+
+```
+
+
+## Purpose and Approach
+The purpose of this quality-control analysis was to investigate unexpected patterns identified during the calculation of derived tracer metrics and to assess whether these patterns could be attributed to variability or inconsistencies in the underlying CFC-12 and SF₆ measurements. The analysis proceeded in several stages. First, the tracer data were examined using boxplots to identify years, water masses, and depth ranges exhibiting unusual variability or apparent shifts in concentration. Profiles from the central Labrador Sea were then compared across years to determine whether the observed patterns were consistent throughout the water column or localized to particular water masses. Finally, annual calibration slopes were examined to assess whether changes in instrument response or calibration performance could explain the observed temporal patterns. Together, these analyses were used to identify potential sources of systematic variability in the tracer dataset and to evaluate their implications for subsequent calculations of derived metrics.
+
+## 1. Box Plots
+```{r Box Plots, echo=FALSE}
+library(oce)
+source("analysis/sandbox/boxplot_cfc12.r")
+source("analysis/sandbox/boxplot_sf6.r")
+
+```
+
+Box plots were plotted using data from the central Labrador Sea along the Ar7W line (56 - 60 latitude) in an effort to identify problematic areas.  Large increase in CFC12 observed in the surface, LSW (define here as 200-2000m, includes both newly convected water and deep intermediate water),Denmark Strait Overflow Water (DSOW), but not in the North East Atlantic Deep Water (NEADW) 
+
+
+From these plots the following required further investigation; sf6 year 2025, cfc12 years 2022, 2023, 2025.
+
+## 2. Profiles
+```{r Profiles, echo=FALSE}
+source("analysis/sandbox/profiles_cfc12.r")
+source("analysis/sandbox/profiles_sf6.r")
+
+```
+
+
+
+
+## 2. Calibration data
+
+### 2.1 Summary statistics
+

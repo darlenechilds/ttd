@@ -22,7 +22,7 @@ d_sf6$yr <- as.numeric(substr(d_sf6$DATE,1,4))
 d_o2 <- read.csv("data/processed/ocads_clean_o2.csv")
 d_o2$yr <- as.numeric(substr(d_o2$DATE,1,4))
 
-d <- d_o2
+d <- d_f12
 d$theta <- swTheta(d$CTDSAL,d$CTDTMP,d$CTDPRS)
 d$rho <- swRho(d$CTDSAL,d$theta,d$CTDPRS)
 
@@ -71,4 +71,4 @@ plot(s$V1,s$V2,pch = 16, type = "b", main = "O2 Column inventory, 200m-btm, lat_
      ylab = "Inv. O2 (umol m-2)", xlab = "Year", ylim = c(1000,1200))
 
 
-write.csv(s,"data/results/col_inv_o2.csv")
+# write.csv(s,"data/results/col_inv_o2.csv")

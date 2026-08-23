@@ -21,12 +21,9 @@ clean_tracer_cfc12<- function(d) {
   #ocads have not flagged 2025 yet so it needs to be put back into the dataframe
   d <- rbind(d,d_2025)
   
-  # apply an offset to cfc 2023 data
-  d_2023 <- d[d$EXPOCODE=="18QL20230524",]
-  d_2023$CFC12 <- d_2023$CFC12-0.2
-  d <- d[!d$EXPOCODE=="18QL20230524",]
-  d <- rbind.data.frame(d,d_2023)
-   
+  # remove 2023
+  # d <- d[!d$EXPOCODE=="18QL20230524",]
+
   #remove do = 0, -999
   d <- d[!d$CFC12==0, ]
   d$CFC12[d$CFC12 == -999] <- NA
@@ -42,18 +39,18 @@ clean_tracer_cfc12<- function(d) {
   d <- d[!d$SAMPNO %in% c(437855, 437849, 437854, 437851, 437853, 437852), ]
   d <- d[!is.na(d$CFC12), ]
   
-  # add corrected 2022 f12 (reprocessed a calibration error for ar7w only at this point)
-  # rows to replace
-  d1 <- subset(d, EXPOCODE == "33AT20220504" & LATITUDE > 50)
-  # load new values
-  e <- read.csv("data/raw/f12_2022_repo.csv")
-  d1$CFC12 <- e$CFC12
-  # remove those exact samples
-  d <- d[!d$SAMPNO %in% d1$SAMPNO, ]
-  # add updated versions
-  d <- rbind(d, d1)
-  # sort
-  d <- d[order(d$SAMPNO), ]
+  # # add corrected 2022 f12 (reprocessed a calibration error for ar7w only at this point)
+  # # rows to replace
+  # d1 <- subset(d, EXPOCODE == "33AT20220504" & LATITUDE > 50)
+  # # load new values
+  # e <- read.csv("data/raw/f12_2022_repo.csv")
+  # d1$CFC12 <- e$CFC12
+  # # remove those exact samples
+  # d <- d[!d$SAMPNO %in% d1$SAMPNO, ]
+  # # add updated versions
+  # d <- rbind(d, d1)
+  # # sort
+  # d <- d[order(d$SAMPNO), ]
   
   
   return(d)
