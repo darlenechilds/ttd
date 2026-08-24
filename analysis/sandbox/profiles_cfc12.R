@@ -20,6 +20,7 @@ d_s_ind <- c(2022, 2023, 2026)
 d_suspect <- d[d$yr %in% d_s_ind,]
 d_2022 <- d[d$yr==2022,]
 d_2023 <- d[d$yr==2023,]
+d_2025 <- d[d$yr==2025,]
 d_2026 <- d[d$yr==2026,]
 
 plot(d_good$CFC12,-d_good$CTDPRS, pch = 16, xlim = c(1,3.5), 
@@ -27,7 +28,13 @@ plot(d_good$CFC12,-d_good$CTDPRS, pch = 16, xlim = c(1,3.5),
      col = "grey", ylab = c("Pressure (dbar)"), xlab = c("cfc12 (pmol kg-1)"))
 points(d_2022$CFC12,-d_2022$CTDPRS, pch = 16, col = "red")
 points(d_2023$CFC12,-d_2023$CTDPRS, pch = 16, col = "blue")
+# points(d_2025$CFC12,-d_2025$CTDPRS, pch = 16, col = "purple")
 points(d_2026$CFC12,-d_2026$CTDPRS, pch = 16, col = "darkgreen")
+
+# legend("topleft",
+#        legend = c("2019, 2020, 2024, 2025", "2022","2023","2025","2026"),
+#        pch = 16,
+#        col = c("grey","red","blue","purple","darkgreen"), cex = 0.75)
 
 legend("topleft",
        legend = c("2019, 2020, 2024, 2025", "2022","2023","2026"),

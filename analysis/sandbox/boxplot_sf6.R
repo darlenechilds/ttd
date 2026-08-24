@@ -32,7 +32,7 @@ water_masses <- list(
   "NEADW" = neadw,
   "DSOW, > 3480" = dsow
 )
-par(mfrow = c(2, 2))
+par(mfrow = c(2, 2), mar = c(2, 4, 4, 2) +0.1)
 
 for (wm in names(water_masses)) {
   

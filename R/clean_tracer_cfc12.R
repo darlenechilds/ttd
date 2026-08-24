@@ -21,9 +21,6 @@ clean_tracer_cfc12<- function(d) {
   #ocads have not flagged 2025 yet so it needs to be put back into the dataframe
   d <- rbind(d,d_2025)
   
-  # remove 2023
-  # d <- d[!d$EXPOCODE=="18QL20230524",]
-
   #remove do = 0, -999
   d <- d[!d$CFC12==0, ]
   d$CFC12[d$CFC12 == -999] <- NA
@@ -38,6 +35,9 @@ clean_tracer_cfc12<- function(d) {
   #found while computing gamma
   d <- d[!d$SAMPNO %in% c(437855, 437849, 437854, 437851, 437853, 437852), ]
   d <- d[!is.na(d$CFC12), ]
+  
+  # remove 2023
+  # d <- d[!d$EXPOCODE=="18QL20230524",]
   
   # # add corrected 2022 f12 (reprocessed a calibration error for ar7w only at this point)
   # # rows to replace
