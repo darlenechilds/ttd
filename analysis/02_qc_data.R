@@ -18,7 +18,7 @@ d$theta <- swTheta(d$CTDSAL,d$CTDTMP,d$CTDPRS,referencePressure = 0)
 d$sigma2 <- swSigma2(d$CTDSAL,d$theta,d$CTDPRS)
 
 # plot(d$CFC12,-d$CTDPRS)
-# plot_conc(d,tracer = "CFC12")
+plot_conc(d,tracer = "CFC12")
 
 #look at yearly labsea, 2022, 2023 needed attention... calibration error
 d_yr <- d[d$yr==2023,]

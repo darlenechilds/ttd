@@ -12,17 +12,17 @@ knitr::opts_chunk$set(echo = TRUE, warning = FALSE, message = FALSE)
 
 
 ## Purpose and Approach
-The purpose of this quality-control analysis was to investigate unexpected patterns identified during the calculation of derived tracer metrics and to assess whether these could be attributed to variability or inconsistencies in the CFC-12 and SF₆ measurements. The analysis proceeded in several stages. First, the tracer data were examined using boxplots to identify years, water masses, and depth ranges exhibiting unusual variability or apparent shifts in concentration. Profiles from the central Labrador Sea were then compared across years to determine whether the observed patterns were consistent throughout the water column or localized to particular water masses. Finally, annual calibration slopes were examined to assess whether changes in instrument response or calibration performance could explain the observed temporal patterns. Together, these analyses were used to identify potential sources of systematic variability in the tracer dataset and to evaluate their implications for subsequent calculations of derived metrics.
+The purpose of this quality-control analysis was to investigate unexpected patterns identified during the calculation of derived tracer metrics and to assess whether these could be attributed to variability or inconsistencies in the CFC-12 and SF₆ measurements. Measurements for this analysis were obtained from the OCADS website and only data flagged "good" were used.   The analysis proceeded in several stages. First, the tracer data were examined using boxplots to identify years, water masses, and depth ranges exhibiting unusual variability or apparent shifts in concentration. Profiles from the central Labrador Sea were then compared across years to determine whether the observed patterns were consistent throughout the water column or localized to particular water masses. Finally, annual calibration slopes were examined to assess whether changes in instrument response or calibration performance could explain the observed temporal patterns. Together, these analyses were used to identify potential sources of systematic variability in the tracer data set and to evaluate their implications for subsequent calculations of derived metrics.
 
 ### 1. Box Plots
 ```{r Box Plots, echo=FALSE}
 library(oce)
-source("analysis/sandbox/boxplot_cfc12.r")
-source("analysis/sandbox/boxplot_sf6.r")
+source("analysis/sandbox/boxplot_cfc12_woutadj.r")
+source("analysis/sandbox/boxplot_sf6_woutadj.r")
 
 ```
 
-Box plots were plotted using data from the central Labrador Sea along the Ar7W line (56 - 60 latitude) in an effort to identify problematic areas.  2022 showed a large increase in CFC12 observed in the surface, LSW (define here as 200-2000m, includes both newly convected water and deep intermediate water),Denmark Strait Overflow Water (DSOW), but not observed in the North East Atlantic Deep Water (NEADW).  In 2023, higher CFC12 concentrations were observed in the NEADW water mass but not the others.  Further, 2025 showed a decrease in sf6 in all water masses.  
+Box plots were plotted using data from the central Labrador Sea along the Ar7W line (56 - 60 latitude) in an effort to identify problematic areas.  In the 2022 data set, a large increase in CFC12 was observed in the surface, LSW (define here as 200-2000m, includes both newly convected water and deep intermediate water), and Denmark Strait Overflow Water (DSOW), but not observed in the North East Atlantic Deep Water (NEADW).  In 2023, higher CFC12 concentrations were observed in the NEADW water mass but not the others.  Further, 2025 showed a decrease in sf6 in all water masses.  
 
 ### 2. Profiles
 ```{r Profiles, echo=FALSE}
@@ -31,15 +31,18 @@ source("analysis/sandbox/profiles_sf6.r")
 
 ```
 
-CFC12 concentrations in 2022 (red), were aligned in the NEADW water mass (~3000m), but much higher in the surface. 2026 and potentially 2023 may be systematically shifted.
-Looking at sf6 profiles from the centre labrador sea for each year compared with the entire data set, there was a sudden decrease in 2025, it was lower than in 2024 and much lower than 2026.
-
+CFC12 concentrations in 2022 (red), were aligned in the NEADW water mass (~3000m), but much higher in the surface. Both the 2026 dataset and potentially 2023 dataset may be systematically shifted.  Looking at sf6 profiles from the centre labrador sea for each year compared with the entire data set, there was a sudden decrease in 2025, it was lower than in 2024 and much lower than 2026.
 
 
 ### 4. Calibration data
-Coefficients of determination (R2), were investigated for cfc12 calibration curves.  Historically, a linear regresssion of teh area responce vs moles of cfc12 yeilded an R2 vallue of 0.9995+/-0.0005, however in 2022 r2~0.9760, and 2023 r2~0.9733.  Sf6 R2 values for calibration curves have always remained within 0.9995+/-0.0005.  (I need a plot here...)
+Coefficients of determination (R2), were investigated for cfc12 calibration curves.  Historically, a linear regression of the area response verses moles of cfc12 yielded an R2 value of 0.9995+/-0.0005, however in 2022 r2~0.9760, and 2023 r2~0.9733.  Sf6 R2 values for calibration curves have always remained within 0.9995+/-0.0005.  (I need a plot here...)
 
 ## Identifing offsets and determining correction outcomes 
-2022 CFC12 data show an offset only in the upper 2000m where water has been ventilated within 15-20 yrs.  Also, this year was the first year the calibration curve r2 value was low, meaning the response of the detector was not dependent on the number of moles increasing.  This problem was also apparent in a cruise in 2024 but remedied before measurements were conducted.  The culprit was the gas pressure set by the regulator was too low to fill the second fill of the 30 ml standard.  Removing the 30 ml standard point from teh 2022 calibrations put the R2 values back within the range of 0.999+/-0.001.  The 2022 was then recalibrated with these new calibration curves are are re-plotted in the boxplots for cfc12. By removing the upper bad calibration point, the data with higher concentrations were affected more than the lower concentration meansuremtns.  The difference of residues from the original data to corrected was as much as 1.27 pmol kg-1.
-The same method was applied to the 2023 data however, the r2 was 0.9908 and the data still showed an offset when corrected.  There were other instrumental factors that contributed to teh f12 that year so sadly, the cfc12 2023 data may need to be omitted. 
+In the 2022 CFC12 data, an offset only in the upper 2000m where water has been ventilated within 15-20 yrs was identified.  Also, this year was the first year the calibration curve r2 value was low, meaning the response of the detector was not dependent on the number of moles increasing.  This problem was also apparent in a cruise in 2024 but remedied before measurements were conducted.  The culprit was the gas pressure set by the regulator was too low to fill the second fill of the 30 ml standard.  Removing the 30 ml standard point from the 2022 calibrations put the R2 values back within the range of 0.999+/-0.001.  The 2022 was then re calibrated with these new calibration curves are are re-plotted in the box plots for cfc12. By removing the upper bad calibration point, the data with higher concentrations were affected more than the lower concentration measurements.  The difference of residues from the original data to corrected was as much as 1.27 pmol kg-1.
+The same method was applied to the 2023 data however, the r2 was 0.9908 and the data still showed an offset when corrected.  There were other instrumental factors that contributed to the f12 that year so sadly, the cfc12 2023 data may need to be omitted. Removing the 30 ml point from the standard curve only affects the CFC12 analyte as the SF6 calibration curve does not use either the 15 ml or the 30 mL as the response from this analyte is too small. Finally, in 2025 the temperature heater in the standards box died and there was no replacement at the time.  Therefore, the standards were held at room temperature (~24C) instead of the 30C which has been the standard practice.  Experiments were conducted in 2026 on how this would affect the sample concentrations calculations.  Offsets for both SF6 and CFC12 concentrations and were 0.37 +/- 0.06 fmol per kg and 0.17 +/- 0.02 pmol per kg, respectively.  These were then applied to the 2025 dataset.  Data were re plotted with corrected 2022 data,  omitted 2023 and adjusted offsets. 
+
+```{r Box Plots Corrected, echo=FALSE}
+library(oce)
+source("analysis/sandbox/boxplot_cfc12.r")
+source("analysis/sandbox/boxplot_sf6.r")
 

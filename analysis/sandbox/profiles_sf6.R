@@ -1,7 +1,7 @@
 # profiles from centre lab sea
 rm(list = ls())
 
-d <- read.csv("data/processed/ocads_clean_sf6.csv")
+d <- read.csv("data/processed/ocads_clean_sf6_woutadj.csv")
 d$yr <- substr(d$DATE,1,4)
 d$theta <- swTheta(d$CTDSAL,d$CTDTMP,d$CTDPRS,referencePressure = 0)
 d$sigma2 <- swSigma2(d$CTDSAL,d$theta,d$CTDPRS)

@@ -37,6 +37,7 @@ par(mfrow = c(2, 2), mar = c(2, 4, 4, 2) +0.1)
 for (wm in names(water_masses)) {
   
   x <- subset(water_masses[[wm]], yr >= 2012 & yr <= 2026)
+  x$yr <- factor(x$yr, levels = 2012:2026)
   
   boxplot(SF6 ~ yr,
           data = x,

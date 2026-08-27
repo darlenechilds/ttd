@@ -33,11 +33,12 @@ water_masses <- list(
   "DSOW, > 3480" = dsow
 )
 par(mfrow = c(2,2), mar = c(2, 4, 4, 2) +0.1)
-
 for (wm in names(water_masses)) {
   
   x <- subset(water_masses[[wm]], yr >= 2012 & yr <= 2026)
-  # x <- water_masses[[wm]]
+  
+  x$yr <- factor(x$yr, levels = 2012:2026)
+  
   boxplot(CFC12 ~ yr,
           data = x,
           main = paste(wm, "(pmol kg-1)"))

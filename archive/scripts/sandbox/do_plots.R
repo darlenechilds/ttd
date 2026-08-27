@@ -5,7 +5,7 @@ library(fields)
 library(cmocean)
 
 # Load data
-d <- read.csv("data/processed/UNSUB_tracers_o2.csv")  
+d <- read.csv("archive/data/processed/UNSUB_tracers_o2.csv")  
 btm <- read.csv("E:/A_docs/2025/2025_labSea/reports/ventialation_labSea_2015_2025/data/btm.csv")  
 
 d <- d[!is.na(d$OXYGEN_umolperkg), ]

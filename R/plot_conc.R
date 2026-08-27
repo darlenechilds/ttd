@@ -24,7 +24,7 @@
    
    ylim <- switch(
      tracer,
-     "SF6"    = c(0, 4),
+     "SF6"    = c(0, 5),
      "CFC12"  = c(0, 4),
      "OXYGEN" = c(250, 350),
      "AOUR" = c(-25, 25)
