@@ -52,11 +52,11 @@ clean_tracer_cfc12<- function(d) {
   # sort
   d <- d[order(d$SAMPNO), ]
 
-  #potential offset test in 2025
-  d_2025 <- d[d$EXPOCODE=="35A320250427",]
-  d_2025$CFC12 <- d_2025$CFC12+0.17
-  d <- d[!d$EXPOCODE=="35A320250427",]
-  d <- rbind(d,d_2025)
-  
+  # #potential offset test in 2025
+  # d_2025 <- d[d$EXPOCODE=="35A320250427",]
+  # d_2025$CFC12 <- d_2025$CFC12+(-0.166 + 0.210*d_2025$CFC12)
+  # d <- d[!d$EXPOCODE=="35A320250427",]
+  # d <- rbind(d,d_2025)
+
   return(d)
 }

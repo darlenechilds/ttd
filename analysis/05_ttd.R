@@ -18,6 +18,7 @@ source("R/build_lookup_table.r")
 source("R/estimate_gamma.r")
 source("R/f12_plot_gamma.r")
 source("R/sf6_plot_gamma.r")
+source("R/deep_conv_yrs.r")
 
 # C_star - input to the system  
 cO<- read.csv("data/intermed/recon_surf_history.csv")
@@ -34,6 +35,7 @@ d_sf6$yr <- as.numeric(substr(d_sf6$DATE,1,4))
 f12 <- estimate_gamma(d_f12, "CFC12")
 sf6 <- estimate_gamma(d_sf6, "SF6")
 
+par(mfrow = c(2,1), mar = c(3, 4, 2, 1) + 0.1)
 f12_plot_gamma(f12)
 sf6_plot_gamma(sf6)
 

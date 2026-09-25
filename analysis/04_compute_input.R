@@ -61,4 +61,4 @@ sf6_C_star_xeff <- sf6_F*sf6_p_atm_xeff*1e15  #fmol per kg
 
 d <- cbind.data.frame(f12_sat_model$yr,f12_C_star_xeff, sf6_C_star_xeff)
 
-write.csv(d,"data/intermed/recon_surf_history.csv", row.names = F)
+# write.csv(d,"data/intermed/recon_surf_history.csv", row.names = F)

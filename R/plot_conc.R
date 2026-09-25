@@ -13,27 +13,30 @@
 
  plot_conc <- function(d, tracer){
    
+   source("R/deep_conv_yrs.r")
+   
    ylab <- switch(
      tracer,
      "SF6"    = expression(SF[6]~"(fmol kg"^{-1}*")"),
      "CFC12"  = expression("CFC-12 (pmol kg"^{-1}*")"),
      "OXYGEN" = expression(O[2]~"(µmol kg"^{-1}*")"), 
-     # "AOUR"  = expression(AOUR~"(µmol kg"^{-1} yr^{-1}*")")
-     "AOUR" = expression(AOUR ~ "(" * mu * "mol kg"^{-1} ~ "yr"^{-1} * ")")
+     "AOU"  = expression(AOU~"(µmol kg"^{-1}  * ")"),
+     "AOUR" = expression(AOUR ~"(" * mu * "mol kg"^{-1} ~ "yr"^{-1} * ")")
      )
    
    ylim <- switch(
      tracer,
-     "SF6"    = c(0, 5),
+     "SF6"    = c(0.5, 4.8),
      "CFC12"  = c(0, 4),
      "OXYGEN" = c(250, 350),
-     "AOUR" = c(-25, 25)
+     "AOU" = c(0,75),
+     "AOUR" = c(0, 40)
    )
    
    d$yr <- substr(d$DATE,1,4)
    
    # o2 data limited during the covid 2020 mission
-   if (tracer %in% c("OXYGEN", "AOUR")) {
+   if (tracer %in% c("OXYGEN", "AOU", "AOUR")) {
      d <- d[d$yr != "2020", ]
    }
      
@@ -44,12 +47,27 @@
    # compute sigma2
    d$theta <- swTheta(d$CTDSAL,d$CTDTMP,d$CTDPRS,referencePressure = 0)
    d$sigma2 <- swSigma2(d$CTDSAL,d$theta,d$CTDPRS)
+   d$sigma0 <- swSigma0(d$CTDSAL,d$theta,d$CTDPRS)
    
    #get water masses
-   surf <- d[d$CTDPRS > 10 & d$CTDPRS < 200,]
-   lsw_int <- d[d$CTDPRS > 200 & d$CTDPRS < 2000,]
-   neadw <- d[d$sigma2 > 36.965 & d$sigma2 < 37.015,]
-   dsow <- d[d$CTDPRS > 3480,]
+   # surf <- d[d$CTDPRS > 10 & d$CTDPRS < 200,]
+   # lsw_int <- d[d$CTDPRS > 200 & d$CTDPRS < 2000,]
+   # neadw <- d[d$sigma2 > 36.965 & d$sigma2 < 37.015,]
+   # dsow <- d[d$CTDPRS > 3480,]
+   
+   # Zou et al 2020
+   # surf <- d[d$sigma0 > 27.32 & d$sigma0 < 27.69,]
+   # lsw_int <- d[d$sigma0 > 27.7 & d$sigma0 < 27.8,]
+   # neadw <- d[d$sigma0 > 27.81 & d$sigma0 < 27.89,]
+   # dsow <- d[d$sigma0 > 27.89,]
+   
+   # # Zou et al 2024
+   surf <- d[d$sigma0 > 27 & d$sigma0 < 27.69 & d$CTDSAL < 34.9,]
+   lsw_int <- d[d$sigma0 > 27.7 & d$sigma0 < 27.8 & d$CTDSAL < 34.9,]
+   neadw <- d[d$sigma0 > 27.81 & d$sigma0 < 27.89,]
+   dsow <- d[d$sigma0 > 27.89,]
+   # 
+   
    
    #means for each water mass for each year
    # surf_ave <- aggregate(SF6 ~ yr, data = surf, FUN = mean)
@@ -62,20 +80,21 @@
    
    
    #plot each water mass
-   plot(surf_ave$yr,surf_ave[[tracer]], ylim = ylim, xlim = c(1991,2026), pch = 16, type = "b", xlab = "Year", ylab = ylab)
+   
+   plot(surf_ave$yr,surf_ave[[tracer]], ylim = ylim, xlim = c(1992,2026), pch = 16, type = "b", xlab = "Year", ylab = ylab)
    deep_conv_yrs()
    
-   points(lsw_int_ave$yr,lsw_int_ave[[tracer]], col = "blue", pch = 16, type = "b")
-   points(neadw_ave$yr,neadw_ave[[tracer]], col = "darkgreen", pch = 16, type = "b")
-   points(dsow_ave$yr,dsow_ave[[tracer]], col = "darkred", pch = 16, type = "b")
+   points(lsw_int_ave$yr,lsw_int_ave[[tracer]], col = "black", pch = 15, type = "b")
+   points(neadw_ave$yr,neadw_ave[[tracer]], col = "black", pch = 17, type = "b")
+   points(dsow_ave$yr,dsow_ave[[tracer]], col = "black", pch = 4, type = "b")
    
-   if (tracer %in% c("SF6","OXYGEN", "AOUR")) {
+   if (tracer %in% c("SF6", "AOUR")) {
      
-   legend("bottomleft",
-          legend = c("Surface", "LSW intermediate", "NEADW", "DSOW"),
-          col = c("black", "blue", "darkgreen", "darkred"),
-          pch = 16, 
-          bty = "n",cex = 0.75)
+   legend("topleft",
+          legend = c("LSW_Upper", "LSW_intermediate", "NEADW", "DSOW"),
+          # col = c("black", "blue", "darkgreen", "darkred"),
+          pch = c(16, 15, 17, 4), 
+          bty = "n",cex = 0.9)
    }
  }
  

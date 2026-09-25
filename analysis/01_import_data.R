@@ -17,6 +17,7 @@ library(oce)
 #functions
 source("R/read_ocads.r")
 source("R/read_ocads_file.r")
+source("R/clean_salinity.r")
 source("R/clean_o2.r")
 source("R/clean_tracer_cfc12.r")
 source("R/clean_tracer_sf6.r")

@@ -11,65 +11,95 @@ library(oce)
 source("R/plot_conc.r")
 source("R/deep_conv_yrs.r")
 
-d <- read.csv("data/results/sf6_gamma.csv")  
+d1 <- read.csv("data/results/sf6_gamma.csv")  
+d2 <- read.csv("data/results/f12_gamma.csv")  
 s <- read.csv("data/processed/ocads_clean_o2.csv")
-d <- merge(d,s, by = "SAMPNO")
-d <- d[c("SAMPNO","EXPOCODE.x", "STNNBR.x", "CASTNO.x", "DATE.x", "TIME.x", "LATITUDE.x", "LONGITUDE.x", 
-         "CTDPRS.x", "CTDTMP.x", "CTDSAL.x", "SALNTY.x", "SALNTY_FLAG_W.x", "SF6", "SF6_FLAG_W", 
+
+
+#merge o2 and gamma sf6
+d1 <- merge(d1,s, by = "SAMPNO")
+d1 <- d1[c("SAMPNO","EXPOCODE.x", "STNNBR.x", "CASTNO.x", "DATE.x", "TIME.x", "LATITUDE.x", "LONGITUDE.x", 
+         "CTDPRS.x", "CTDTMP.x", "CTDSAL.x", "SALNTY.x", "SALNTY_FLAG_W.x", 
          "yr", "Gamma", "OXYGEN",  "OXYGEN_FLAG_W")]
 
-colnames(d) <- c("SAMPNO","EXPOCODE", "STNNBR", "CASTNO", "DATE", "TIME", "LATITUDE", "LONGITUDE", 
-                 "CTDPRS", "CTDTMP", "CTDSAL", "SALNTY", "SALNTY_FLAG_W", "SF6", "SF6_FLAG_W", 
+colnames(d1) <- c("SAMPNO","EXPOCODE", "STNNBR", "CASTNO", "DATE", "TIME", "LATITUDE", "LONGITUDE", 
+                 "CTDPRS", "CTDTMP", "CTDSAL", "SALNTY", "SALNTY_FLAG_W", 
                  "yr", "Gamma", "OXYGEN",  "OXYGEN_FLAG_W")
 
+# merge o2 and cfc12
+d2 <- merge(d2,s,by = "SAMPNO")
+d2 <- d2[c("SAMPNO","EXPOCODE.x", "STNNBR.x", "CASTNO.x", "DATE.x", "TIME.x", "LATITUDE.x", "LONGITUDE.x", 
+         "CTDPRS.x", "CTDTMP.x", "CTDSAL.x", "SALNTY.x", "SALNTY_FLAG_W.x", 
+         "yr", "Gamma", "OXYGEN",  "OXYGEN_FLAG_W")]
+colnames(d2) <- c("SAMPNO","EXPOCODE", "STNNBR", "CASTNO", "DATE", "TIME", "LATITUDE", "LONGITUDE", 
+                 "CTDPRS", "CTDTMP", "CTDSAL", "SALNTY", "SALNTY_FLAG_W", 
+                 "yr", "Gamma", "OXYGEN",  "OXYGEN_FLAG_W")
+
+d2 <- d2[d2$yr<2019,]
+d1 <- d1[d1$yr>2018,]
+
+d <- rbind(d2,d1)
+
+#compute stuff
 d$sa <- gsw_SA_from_SP(d$CTDSAL,d$CTDPRS,d$LONGITUDE,d$LATITUDE)
 d$pt <- gsw_pt_from_t(d$sa, d$CTDTMP, d$CTDPRS, p_ref = 0)
 d$ct <- gsw_CT_from_t(d$sa,d$CTDTMP,d$CTDPRS)
 d$o2_sat <- gsw_O2sol(d$sa,d$ct,d$CTDPRS,d$LONGITUDE,d$LATITUDE)
-d$AOUR <- (d$o2_sat - d$OXYGEN)/d$Gamma  #umol o2 per ke per s
+d$AOU <- (d$o2_sat - d$OXYGEN)  #umol o2 per kg 
+d$AOUR <- (d$o2_sat - d$OXYGEN)/d$Gamma  #umol o2 per kg per yr
+d$theta <- swTheta(d$CTDSAL,d$CTDTMP,d$CTDPRS,referencePressure = 0)
+d$sigma2 <- swSigma2(d$CTDSAL,d$theta,d$CTDPRS)
+d$sigma0 <- swSigma0(d$CTDSAL,d$theta,d$CTDPRS)
 
+
+#get centre
 d <- d[d$LATITUDE > 56 & d$LATITUDE < 60,]
 d <- d[d$LONGITUDE > -54.5 & d$LONGITUDE < -45,]
-d <- d[d$CTDPRS>2200,]
+#remove the surface 
+d <- d[d$CTDPRS>200,]
 
+#plot water masses
+par(mfrow = c(2,1), mar = c(3, 4, 2, 1) + 0.1)
+plot_conc(d, "AOU")
+plot_conc(d, "AOUR")
+# plot_conc(d, "OXYGEN")
+
+
+# # entering gibbs/arrhenius
 d$aour_mol02perkgpers <- d$AOUR * 10e-6 * (1/3.154e7)
-ln_aour <- log(d$aour_mol02perkgpers)
-oneovert <- 1/(d$pt*+273.15)
-plot(oneovert,ln_aour)
-plot(d$aour_mol02perkgpers,-d$CTDPRS)
+d$ln_aour <- log(d$aour_mol02perkgpers)
+d$oneovert <- 1/(d$pt*+273.15)
 
-cols <- colorRampPalette(c("lightblue","darkblue"))(100)
-cols <- colorRampPalette(c("red","blue"))(100)
-z <- cut(d$CTDPRS, 100)
+# # Zou et al 2024
+surf <- d[d$sigma0 > 27 & d$sigma0 < 27.69 & d$CTDSAL < 34.9,]
+lsw_int <- d[d$sigma0 > 27.7 & d$sigma0 < 27.8 & d$CTDSAL < 34.9,]
+neadw <- d[d$sigma0 > 27.81 & d$sigma0 < 27.89,]
+dsow <- d[d$sigma0 > 27.89,]
 
-plot(oneovert,
-     ln_aour,
-     pch = 16,
-     col = cols[z])
+plot(neadw$oneovert,neadw$ln_aour)
+plot(lsw_int$oneovert,lsw_int$ln_aour)
 
-plot(d$CTDTMP, d$aour_mol02perkgpers,
-     col = cols[z],
-     pch = 16,
-     xlab = "Temperature (°C)",
-     ylab = "AOUR")
+neadw_yr <- neadw[neadw$yr==2025,]
+plot(neadw_yr$oneovert,neadw_yr$ln_aour)
 
+lsw_int_yr <- lsw_int[lsw_int$yr==2016,]
+plot(lsw_int_yr$oneovert,lsw_int_yr$ln_aour, xlim = c(0.0009,0.0012))
 
-
-fit <- lm(ln_aour ~ oneovert, data = d)
-coef(fit)
-summary(fit)
-
-
-
-s <- d[d$yr==2018,]
-s <- s[s$CTDPRS>500 & s$CTDPRS<3500,]
-s$aour_mol02perkgpers <- s$AOUR * 1e-6 * (1/3.154e7)
-s$ln_aour <- log(s$aour_mol02perkgpers)
-s$oneovert <- 1/(s$CTDTMP+273.15)
-
-plot(s$aour_mol02perkgpers,-s$CTDPRS)
-plot(s$oneovert,s$ln_aour)
-
-plot(s$CTDSAL,s$CTDTMP,  pch = 16)
+#look at data
+# plot(d$AOUR,-d$CTDPRS)
+# da <- d[d$yr==2015,]
+# points(da$AOUR,-da$CTDPRS, col = "red")
+# 
+# 
+# cols <- colorRampPalette(c("lightblue","darkblue"))(100)
+# cols <- colorRampPalette(c("red","blue"))(100)
+# z <- cut(d$CTDPRS, 100)
+# 
+# plot(oneovert, ln_aour, pch = 16, col = cols[z])
+# plot(d$CTDTMP, d$aour_mol02perkgpers, col = cols[z], pch = 16, xlab = "Temperature (°C)", ylab = "AOUR")
+# 
+# fit <- lm(ln_aour ~ oneovert, data = d)
+# coef(fit)
+# summary(fit)
 
 

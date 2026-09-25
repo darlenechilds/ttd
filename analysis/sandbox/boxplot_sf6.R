@@ -10,12 +10,20 @@ d <- d[d$LONGITUDE > -54.5 & d$LONGITUDE < -45,]
 # compute sigma2
 d$theta <- swTheta(d$CTDSAL,d$CTDTMP,d$CTDPRS,referencePressure = 0)
 d$sigma2 <- swSigma2(d$CTDSAL,d$theta,d$CTDPRS)
+d$sigma0 <- swSigma0(d$CTDSAL,d$theta,d$CTDPRS)
 
 #get water masses
-surf <- d[d$CTDPRS > 10 & d$CTDPRS < 200,]
-lsw_int <- d[d$CTDPRS > 200 & d$CTDPRS < 2000,]
-neadw <- d[d$sigma2 > 36.965 & d$sigma2 < 37.015,]
-dsow <- d[d$CTDPRS > 3480,]
+# surf <- d[d$CTDPRS > 10 & d$CTDPRS < 200,]
+# lsw_int <- d[d$CTDPRS > 200 & d$CTDPRS < 2000,]
+# neadw <- d[d$sigma2 > 36.965 & d$sigma2 < 37.015,]
+# dsow <- d[d$CTDPRS > 3480,]
+
+# # Zou et al 2024
+surf <- d[d$sigma0 > 27 & d$sigma0 < 27.69 & d$CTDSAL < 34.9,]
+lsw_int <- d[d$sigma0 > 27.7 & d$sigma0 < 27.8 & d$CTDSAL < 34.9,]
+neadw <- d[d$sigma0 > 27.81 & d$sigma0 < 27.89,]
+dsow <- d[d$sigma0 > 27.89,]
+
 
 # boxplot(SF6 ~ yr, 
 #         data = subset(neadw, yr >= 2012 & yr <= 2026), 
@@ -27,10 +35,10 @@ dsow <- d[d$CTDPRS > 3480,]
 
 # water masses
 water_masses <- list(
-  "Surface, 10-200m" = surf,
-  "LSW, 200-2000m" = lsw_int,
+  "LSW_Upper" = surf,
+  "LSW_intermediate" = lsw_int,
   "NEADW" = neadw,
-  "DSOW, > 3480" = dsow
+  "DSOW" = dsow
 )
 par(mfrow = c(2, 2), mar = c(2, 4, 4, 2) +0.1)
 

@@ -34,9 +34,9 @@ clean_tracer_sf6<- function(d) {
   
   #potential offset test in 2025
   d_2025 <- d[d$EXPOCODE=="35A320250427",]
-  d_2025$SF6 <- d_2025$SF6+0.37
+  d_2025$SF6 <- d_2025$SF6+(6.39e-15 + 0.10151*d_2025$SF6)
   d <- d[!d$EXPOCODE=="35A320250427",]
   d <- rbind(d,d_2025)
-  # 
+  #
   return(d)
 }

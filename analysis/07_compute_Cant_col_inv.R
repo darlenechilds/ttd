@@ -11,7 +11,9 @@
 # ==========================================================
 library(oce)
 library(fields)
+
 d <- read.csv("data/results/sf6_cant.csv", stringsAsFactors = F)
+
 
 d$theta <- swTheta(d$CTDSAL,d$CTDTMP,d$CTDPRS)
 d$rho <- swRho(d$CTDSAL,d$theta,d$CTDPRS)
@@ -52,6 +54,7 @@ for (i in uyear){
 s <- as.data.frame(s)
 
 write.csv(s, "data/results/sf6_cant_col_inv.csv", row.names = F)
+source("analysis/sandbox/plot_inventories.r")
 
 
 

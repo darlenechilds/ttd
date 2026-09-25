@@ -14,6 +14,8 @@ knitr::opts_chunk$set(echo = TRUE, warning = FALSE, message = FALSE)
 ## Purpose and Approach
 The purpose of this quality-control analysis was to investigate unexpected patterns identified during the calculation of derived tracer metrics and to assess whether these could be attributed to variability or inconsistencies in the CFC-12 and SF₆ measurements. Measurements for this analysis were obtained from the OCADS website and only data flagged "good" were used.   The analysis proceeded in several stages. First, the tracer data were examined using boxplots to identify years, water masses, and depth ranges exhibiting unusual variability or apparent shifts in concentration. Profiles from the central Labrador Sea were then compared across years to determine whether the observed patterns were consistent throughout the water column or localized to particular water masses. Finally, annual calibration slopes were examined to assess whether changes in instrument response or calibration performance could explain the observed temporal patterns. Together, these analyses were used to identify potential sources of systematic variability in the tracer data set and to evaluate their implications for subsequent calculations of derived metrics.
 
+
+
 ### 1. Box Plots
 ```{r Box Plots, echo=FALSE}
 library(oce)

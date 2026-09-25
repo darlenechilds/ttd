@@ -9,13 +9,13 @@ plot_lsw_chart <- function(d){
   
   data(coastlineWorldMedium, package="ocedata")
   # get bathymetry data
-  b = getNOAA.bathy(lon1 = -71, lon2 = -40, lat1 = 40, lat2 = 65, 
-                  resolution = 4)
-
-  bathyLon = as.numeric(rownames(b))
-  bathyLat = as.numeric(colnames(b))
-  bathyZ = as.numeric(b)
-  dim(bathyZ) = dim(b)
+  # b = getNOAA.bathy(lon1 = -71, lon2 = -40, lat1 = 40, lat2 = 65, 
+  #                 resolution = 4)
+  # 
+  # bathyLon = as.numeric(rownames(b))
+  # bathyLat = as.numeric(colnames(b))
+  # bathyZ = as.numeric(b)
+  # dim(bathyZ) = dim(b)
 
   # get lsw centre
   dcentre <- d[d$LATITUDE > 56 & d$LATITUDE < 60,]
@@ -28,11 +28,11 @@ plot_lsw_chart <- function(d){
 
 
 # plot bathymetry
-contour(bathyLon,bathyLat,bathyZ,
-        levels = c(-100, -250, -1000, -1500, -2000, -2500, -3000, 3500),
-        lwd = c(1, 1, 2, 2, 3),
-        lty = c(3, 1, 3, 1, 3),
-        drawlabels = F, add = TRUE, col = 'darkgray')
+# contour(bathyLon,bathyLat,bathyZ,
+#         levels = c(-100, -250, -1000, -1500, -2000, -2500, -3000, 3500),
+#         lwd = c(1, 1, 2, 2, 3),
+#         lty = c(3, 1, 3, 1, 3),
+#         drawlabels = F, add = TRUE, col = 'darkgray')
 
 # add depth legend
 legend("bottomleft", seg.len = 3, cex = 0.8,

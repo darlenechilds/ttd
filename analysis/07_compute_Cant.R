@@ -46,9 +46,9 @@ for (j in uyr){
 }
 
 #verify with LR2023
-lr <- read.csv("archive/data/processed/Cant_2006.csv")
-s_yr <- s[s$yr==2006,]
-plot(lr$Cant,-lr$CTDPRS)
-points(s_yr$Cant,-s_yr$CTDPRS, col = "red")
-
+# lr <- read.csv("archive/data/processed/Cant_2006.csv")
+# s_yr <- s[s$yr==2006,]
+# plot(lr$Cant,-lr$CTDPRS)
+# points(s_yr$Cant,-s_yr$CTDPRS, col = "red")
+# 
 write.csv(s, "data/results/sf6_cant.csv", row.names = F)

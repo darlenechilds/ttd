@@ -19,11 +19,30 @@ Ventilation is the process of transporting atmospheric gases from the surface in
 
 The Bedford Institute of Oceanography (BIO)/Department of Fisheries and Oceans (DFO) have maintained a important WOCE/CLIVAR/GOSHIP transect line (AR7W) since 1992.  Expeditions occur primarily in May in an attempt to capture the end of the wintertime deep convection.  Hydrographic, chemical and biological parameters are collected as part of the Atlantic Offshore Monitoring program (AZOMP).  This report presents observations of SF$_6$, CFC-12 and oxygen along with derived ventilation metrics, water mass ages (gamma), anthropogenic carbon (C$_{ant}$) uptake and apparent oxygen utilization rates (AOUR; a measure of microbial consumption).  The derived ventilation metrics are estimated using the modified Inverse Gaussian time transit distribution (IR-TTD) method (Raimondi et al., 2023, Hall et al., 2002, 2004, Waugh et al., 2006).
 
-## Methods
+Measurements collected along  AR7W from 1992–2026 were used to examine changes in Labrador Sea ventilation. We use SF₆ and CFC-12 to estimate water mass age, and combine these estimates with atmospheric CO₂ histories to quantify anthropogenic carbon uptake. Dissolved oxygen observations are used to estimate apparent oxygen utilization rates and examine changes in oxygen consumption associated with the ventilation history. These metrics provide a long-term view of changes in the age, carbon content, and oxygen utilization of Labrador Sea Water.
+
+### Description of area, general circulation and main water masses
+Measurements of cfc12, sf6 and hydrography data were collected along the repeated hydrography line AR7W and surrounding area (WOCE/CLIVAR/GOSHIP), and used in this analysis are from the stations located in the centre labrador sea (red dots Figure 1).
+```{r Labrador Sea Chart, echo=FALSE}
+library(oce)
+library(ocedata)
+library(marmap)
+
+source("R/plot_lsw_chart.r")
+d <- read.csv("data/processed/ocads_clean_f12.csv")
+plot_lsw_chart(d)
+```
+
+As the formation of the Labrador Sea is quite variable it is challenging to define the water mass 
+## Data and Methods
+
 ### Data sources
+
 The Ocean Carbon and Acidification Data System (OCADS) provided potential temperature, salinity, concentrations of anthropogenic transient tracers (SF$_6$, fmol/kg), CFC-12, pmol/kg), and the biogeochemical tracer (O$_2$, umol/kg) for the years 1992-2025, see appendix xx for a table with urls for each year (Jiang et al., 2004).  OCADS data undergoes a secondary quality control analsyis, data flagged 2 (good) were filtered and compiled. Secondary qc analysis for 2025 and 2026 datasets were conducted using the toolbox of Lauvset and Tanhua, 2015.  Atmospheric data (SF$_6$, CFC-12, CO$_2$) were obtained from NOAA Global Monitoring Labratory (Dutton and Hall 2024) for 1998 to 2026 and Bulister (2015) from 1936 to 2015.  A detailed description of CFC-12 and SF$_6$ measurements are found in Azetsu-Scott et al., 2005 and Punshon et al., 2016.  Winkler titrations of dissolved oxygen were obtained using the methods of Langdon 2010.  
 
-### Data Analysis
+### Data Analysis 
+
+#### Time Transit distribution approach 
 
 The time transit distribution (TTD) represents the probability distribution of water parcels arriving at a given location.  The TTD accounts for the range of transit times resulting from both advective and mixing transport, rather than assuming all water has a single age.  The concentration of an inert tracer (ie. SF$_6$ or CFC-12) measured at a location, r and time, t, can be obtained by convolving the tracers surface history with the TTD; 
 $$
@@ -60,69 +79,59 @@ $$
     AOUR = [O2$_{sat}$ - O2$_{observed}$]/$\Gamma$
     where, $\Gamma$ is the mean age for the TTD found in equation 1. 
     
-    
+#### Mean profiles and Inventory Calculations
+
+#### Uncertanties
+
+
 ## Results
+### CFC12 and SF6 Measurements
+```{r Measured Results, echo=FALSE}
+library(oce)
+source("R/plot_conc.r")
+source("R/deep_conv_yrs.r")
+par(mfrow = c(2,1), mar = c(3, 4, 2, 1) + 0.1)
+d <- read.csv("data/processed/ocads_clean_f12.csv")
+plot_conc(d,"CFC12")
+d <- read.csv("data/processed/ocads_clean_sf6.csv")
+plot_conc(d,"SF6")
+# d <- read.csv("data/processed/ocads_clean_o2.csv")
+# plot_conc(d,"OXYGEN")
+
+
+```
+Figure xx, plots concentrations of SF6 adn CFC12 for 4 watermasses from 1993 - 2026 and 2012 - 2010 for cfc12 adn sf6 respectively, shaded areas indicate convection depth was greater than 1100 meters.  CFC12 has been measured and reported on from 1986-2015 (wallace et al., 19xx, azetsu-scott et al., 2003, 2005, raimondi et al., 2023).  From 2015 onward, CFC-12 concentrations exhibit a decreasing range across the water column, with concentrations among the different water masses becoming increasingly similar. This convergence is consistent with the decline in atmospheric CFC-12 concentrations, which reduces the tracer concentration available to newly ventilated waters and weakens the concentration contrast between recently ventilated and older water masses.  In contrast, sf6 concentrations increase across all water masses between 2012-2026 where the largest increase is observed in the upper LSW. The difference in behaviour of these two tracers in the water column of the central labrador sea, reflect their different atmospheric histories. While, declining atmospheric CFC-12 concentrations have contributed to a narrowing of the concentration range among water masses, the continued atmospheric increase in SF6 supports progressively higher concentrations in newly ventilated waters and throughout the water column.  These measurements highlight the increasing limitations of CFC-12 for resolving recent ventilation.  
+
+```{r Gamma, echo=FALSE}
+library(oce)
+source("analysis/05_ttd.r")
+```
+
+Measurements of both cfc12 and sf6 were used to compute gamma, the mean age of the ttd distribution using equations xx and xx (figure xx).  The oldest water mass is the NEADW which is around 100 years old using both the cfc12 and sf6 data to compute the gamma, however in the sf6 dataset this water mass incresaed to ~140 years.  The DSOW is decreasing in the cfc12 data set but remains steady when using the sf6 dataset for the more recent years (2022-2026).  Recently, the ventalation of hte LSW has been shut off (references from iy), and hte LSW intermediate water can also seen to be increasing in age in the sf6 data but not the cfc12.  The contrast in mean ages computed from both tracers further illustrate that CFC12 may not be a reliable tracer for dating recent ventilation events.  This was investigated by looking at the direction (younger or older) magnitude between the tracers by quantifying the absolute difference between the tracer derived gamma estimates (delta_gama = gamma_sf6 -  gamma_cfc12) and the computing the root mean squared  error (RMSE)  for each water mass for each year.  From 2022 the range of both delta/gamma and rmse increases with the largest gradient observed in the NEADW water mass.  
+
+```{r Gamma Validation, echo=FALSE}
+library(oce)
+source("analysis/06_validating_gamma.r")
+
+```
+Column estimates of Antropogenic carbon agree fairly well (plus minus 4 umol per kg) and start to deviate in there respective estimates of anthropogenic carbon around 2019.  rate of change in the recent years observed in teh sf6 dervived cant observations decresed which is associated with entering a shallow convection cycle (need a ref).  As the observations closely match between teh years 2012-2018, the rest of hte analysis will use gamma from cfc12 from teh time period of 1992 to 2018 and sf6 for 2019 to 2026.
+
+```{r Anthropogenic Carbon (Cant), echo=FALSE}
+library(oce)
+source("analysis/sandbox/plot_inventories.r")
+
+```
+
+
+
+## Discussion - 
+
 
 ## Data and code access
 
 ## References
 
-## Tables
-
-## Figures
-```{r Labrador Sea Chart, echo=FALSE}
-library(oce)
-library(ocedata)
-library(marmap)
-
-source("R/plot_lsw_chart.r")
-d <- read.csv("data/processed/ocads_clean_f12.csv")
-plot_lsw_chart(d)
 
 
-
-```
-
-
-
-```{r Measured Results, echo=FALSE}
-library(oce)
-source("R/plot_conc.r")
-source("R/deep_conv_yrs.r")
-par(mfrow = c(3,1), mar = c(3, 4, 2, 1) + 0.1)
-d <- read.csv("data/processed/ocads_clean_sf6.csv")
-plot_conc(d,"SF6")
-d <- read.csv("data/processed/ocads_clean_f12.csv")
-plot_conc(d,"CFC12")
-d <- read.csv("data/processed/ocads_clean_o2.csv")
-plot_conc(d,"OXYGEN")
-
-
-```
-
-```{r Column Inventories, echo=FALSE}
-source("R/deep_conv_yrs.r")
-d <- read.csv("data/results/col_inv_o2.csv")
-e <- read.csv("data/results/f12_cant_col_inv.csv")
-f <- read.csv("data/results/sf6_cant_col_inv.csv")
-
-par(mfrow = c(1,2), mar = c(5, 4, 2, 1) + 0.1)
-
-plot(d$V1,d$V2, type = "b", pch = 16, 
-     xlab = "Year", ylim = c(1000,1200),
-     ylab = expression("Col. Inv.(mol m"^-2*")"),
-     main = expression("Labrador Sea " * O[2] * " Inventory"))
-deep_conv_yrs()
-
-plot(e$V1,e$V2, type = "b", pch = 17, ylim = c(100,200),
-     xlab = "Year",
-     ylab = "",
-     main = expression("Labrador Sea " * C[ant] * " Inventory"))
-deep_conv_yrs()
-
-points(f$V1,f$V2, type = "b", pch = 16, col = "blue")
-
-
-```
 
 
