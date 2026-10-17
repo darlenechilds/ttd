@@ -15,14 +15,11 @@ knitr::opts_chunk$set(
 ```
 
 ## Introduction
-Ventilation is the process of transporting atmospheric gases from the surface into the deep ocean.  Ventilation in the Labrador Sea occurs through wintertime deep convection.  Atmospheric cooling of the surface waters, increases the density and surface waters sink entraining high concentrations of oxygen, sulphur hexafluoride (SF$_6$), dichlorodifluoromethane (CFC-12) and other atmospheric gases into the interior ocean.  Newly formed Labrador Sea water (LSW) exits the Labrador sea through the Labrador current that flows southward along the Canadian continental shelves and the deep western boundary current (DWBC) that occupies the sub-surface.  This current flows anticlockwise along the eastern bank of Greenland (from Irminger basin), follows the bathemetry of the Labrador sea basin and continues southward long the western side of the Labrador basin, exporting dense, oxygen rich LSW towards the subtropics.  This current contributes to the lower limb of the Atlantic Meridonal overturning circulation (AMOC) (Handmann er al., 2018).  Recent studies (Guo et al., 2024, Koman et al., 2024), conclude that both the AMOC and ventilation has declined in the North Atlantic as a result of climate change.  Further, water mass ages, defined as the last time a parcel of water was in contact with the atmosphere, computed using transient tracer measurements have increased due to lack of ventilation.  Decreasing ventilation rates, decreases uptake of atmospheric oxygen where 40-70 % is consumed downstream (Koelling et al., 2022).   
+Ventilation is the process of transporting atmospheric gases from the surface into the deep ocean.  Ventilation in the Labrador Sea occurs through wintertime deep convection, which is formation of dense water that suplies teh deep layers of the ocean. Intense air-sea heat exchanges in the region transfers large quantities of heat from the ocean to the atmosphere resulting in a deep convection event.  This newly formed water mass is the Labrador Sea Water (LSW).  This water mass is defined by high concentrations of atmospheric gases such as, oxygen, sulphur hexafluoride (SF$_6$), dichlorodifluoromethane (CFC-12), fresher and cooler than.  Newly formed Labrador Sea water (LSW) exits the Labrador sea through the Labrador current that flows southward along the Canadian continental shelves and the deep western boundary current (DWBC) that occupies the sub-surface.  This current flows anticlockwise along the eastern bank of Greenland (from Irminger basin), follows the bathemetry of the Labrador sea basin and continues southward long the western side of the Labrador basin, exporting dense, oxygen rich LSW towards the subtropics.  This current contributes to the lower limb of the Atlantic Meridonal overturning circulation (AMOC) (zeilang et al., 2026, Handmann er al., 2018).  Recent studies (Guo et al., 2024, Koman et al., 2024), conclude that both the AMOC and ventilation has declined in the North Atlantic as a result of climate change.  Further, water mass ages, defined as the last time a parcel of water was in contact with the atmosphere, computed using transient tracer measurements have increased due to lack of ventilation.  Decreasing ventilation rates, decreases uptake of atmospheric oxygen where 40-70 % is consumed downstream (Koelling et al., 2022).   
 
-The Bedford Institute of Oceanography (BIO)/Department of Fisheries and Oceans (DFO) have maintained a important WOCE/CLIVAR/GOSHIP transect line (AR7W) since 1992.  Expeditions occur primarily in May in an attempt to capture the end of the wintertime deep convection.  Hydrographic, chemical and biological parameters are collected as part of the Atlantic Offshore Monitoring program (AZOMP).  This report presents observations of SF$_6$, CFC-12 and oxygen along with derived ventilation metrics, water mass ages (gamma), anthropogenic carbon (C$_{ant}$) uptake and apparent oxygen utilization rates (AOUR; a measure of microbial consumption).  The derived ventilation metrics are estimated using the modified Inverse Gaussian time transit distribution (IR-TTD) method (Raimondi et al., 2023, Hall et al., 2002, 2004, Waugh et al., 2006).
+The Bedford Institute of Oceanography (BIO)/Department of Fisheries and Oceans (DFO) have maintained a important WOCE/CLIVAR/GOSHIP transect line (AR7W) since 1992.  Expeditions occur primarily in May in an attempt to capture the end of the wintertime deep convection.  Measurements of cfc12, sf6 and hydrography data (1992–2026) were collected along the repeated hydrography line AR7W and surrounding area, were used to examine changes in Labrador Sea ventilation. We use SF₆ and CFC-12 to estimate water mass age, and combine these estimates with atmospheric CO₂ histories to quantify anthropogenic carbon uptake. Dissolved oxygen observations are used to estimate apparent oxygen utilization rates and examine changes in oxygen consumption associated with the ventilation history. These metrics provide a long-term view of changes in the age, carbon content, and oxygen utilization of Labrador Sea Water.   The derived ventilation metrics are estimated using the modified Inverse Gaussian time transit distribution (IR-TTD) method (Raimondi et al., 2023, Hall et al., 2002, 2004, Waugh et al., 2006).
 
-Measurements collected along  AR7W from 1992–2026 were used to examine changes in Labrador Sea ventilation. We use SF₆ and CFC-12 to estimate water mass age, and combine these estimates with atmospheric CO₂ histories to quantify anthropogenic carbon uptake. Dissolved oxygen observations are used to estimate apparent oxygen utilization rates and examine changes in oxygen consumption associated with the ventilation history. These metrics provide a long-term view of changes in the age, carbon content, and oxygen utilization of Labrador Sea Water.
 
-### Description of area, general circulation and main water masses
-Measurements of cfc12, sf6 and hydrography data were collected along the repeated hydrography line AR7W and surrounding area (WOCE/CLIVAR/GOSHIP), and used in this analysis are from the stations located in the centre labrador sea (red dots Figure 1).
 ```{r Labrador Sea Chart, echo=FALSE}
 library(oce)
 library(ocedata)
@@ -33,12 +30,15 @@ d <- read.csv("data/processed/ocads_clean_f12.csv")
 plot_lsw_chart(d)
 ```
 
-As the formation of the Labrador Sea is quite variable it is challenging to define the water mass 
+
+
 ## Data and Methods
 
 ### Data sources
 
 The Ocean Carbon and Acidification Data System (OCADS) provided potential temperature, salinity, concentrations of anthropogenic transient tracers (SF$_6$, fmol/kg), CFC-12, pmol/kg), and the biogeochemical tracer (O$_2$, umol/kg) for the years 1992-2025, see appendix xx for a table with urls for each year (Jiang et al., 2004).  OCADS data undergoes a secondary quality control analsyis, data flagged 2 (good) were filtered and compiled. Secondary qc analysis for 2025 and 2026 datasets were conducted using the toolbox of Lauvset and Tanhua, 2015.  Atmospheric data (SF$_6$, CFC-12, CO$_2$) were obtained from NOAA Global Monitoring Labratory (Dutton and Hall 2024) for 1998 to 2026 and Bulister (2015) from 1936 to 2015.  A detailed description of CFC-12 and SF$_6$ measurements are found in Azetsu-Scott et al., 2005 and Punshon et al., 2016.  Winkler titrations of dissolved oxygen were obtained using the methods of Langdon 2010.  
+
+Water masses were classified using potential density (σ₀) following the density-based framework of Zou et al. (2020, 2024), with the upper layer defined as σ₀ = 27.0–27.69 kg m⁻³, Labrador Sea Water (LSW) as 27.70–27.80 kg m⁻³, Northeast Atlantic Deep Water (NEADW) as 27.81–27.89 kg m⁻³, and Denmark Strait Overflow Water (DSOW) as σ₀ > 27.89 kg m⁻³; an additional salinity criterion (salinity < 34.9) was applied to the upper and LSW layers.
 
 ### Data Analysis 
 
@@ -82,7 +82,9 @@ $$
 #### Mean profiles and Inventory Calculations
 
 #### Uncertanties
+"Sensitivity of the inferred mean age and Cant concentrations to the assumed TTD width was evaluated..."
 
+To evaluate the sensitivity of the mean ages and cant calculations we preformed the calculations with different mixing scenarios (delta/gamma) and different surface saturation of CFC12 and SF6.  
 
 ## Results
 ### CFC12 and SF6 Measurements
@@ -90,14 +92,13 @@ $$
 library(oce)
 source("R/plot_conc.r")
 source("R/deep_conv_yrs.r")
-par(mfrow = c(2,1), mar = c(3, 4, 2, 1) + 0.1)
-d <- read.csv("data/processed/ocads_clean_f12.csv")
-plot_conc(d,"CFC12")
-d <- read.csv("data/processed/ocads_clean_sf6.csv")
-plot_conc(d,"SF6")
-# d <- read.csv("data/processed/ocads_clean_o2.csv")
-# plot_conc(d,"OXYGEN")
-
+source("analysis/sandbox/plot_sections_sf6.r")
+# par(mfrow = c(2,1), mar = c(3, 4, 2, 1) + 0.1)
+# d <- read.csv("data/processed/ocads_clean_f12.csv")
+# plot_conc(d,"CFC12")
+# d <- read.csv("data/processed/ocads_clean_sf6.csv")
+# plot_conc(d,"SF6")
+# plot_sections(d)
 
 ```
 Figure xx, plots concentrations of SF6 adn CFC12 for 4 watermasses from 1993 - 2026 and 2012 - 2010 for cfc12 adn sf6 respectively, shaded areas indicate convection depth was greater than 1100 meters.  CFC12 has been measured and reported on from 1986-2015 (wallace et al., 19xx, azetsu-scott et al., 2003, 2005, raimondi et al., 2023).  From 2015 onward, CFC-12 concentrations exhibit a decreasing range across the water column, with concentrations among the different water masses becoming increasingly similar. This convergence is consistent with the decline in atmospheric CFC-12 concentrations, which reduces the tracer concentration available to newly ventilated waters and weakens the concentration contrast between recently ventilated and older water masses.  In contrast, sf6 concentrations increase across all water masses between 2012-2026 where the largest increase is observed in the upper LSW. The difference in behaviour of these two tracers in the water column of the central labrador sea, reflect their different atmospheric histories. While, declining atmospheric CFC-12 concentrations have contributed to a narrowing of the concentration range among water masses, the continued atmospheric increase in SF6 supports progressively higher concentrations in newly ventilated waters and throughout the water column.  These measurements highlight the increasing limitations of CFC-12 for resolving recent ventilation.  
@@ -122,6 +123,17 @@ source("analysis/sandbox/plot_inventories.r")
 
 ```
 
+
+
+```{r Apparent Oxygen Utilization and Rates (AOU and AOUR), echo=FALSE}
+library(oce)
+source("analysis/08_compute_AOUR.r")
+
+```
+
+The apparent oxygen utilization describes the oxygen deficite relative to the oxygen saturation concentration calculated using the solubility constants (ref), temperature and salinity.  The largest oxygen deficits occur in the the deeper water masses (NEADW and DSOW), where AOU remain around 40-50 umol kg-1, while AOU in the Labrador sea water (LSW; intermediate and upper) ranges from approximately 17-35 umol kg-1.  AOU increases in all water masses during the early to mid 2000s, then begins to decline around 2006-2012, with a slight increase in the LSW intermediate water mass from 2022 onwards.  
+
+The apparent oxygen utilization rate (AOUR) describes the mean rate of oxygen utilization over the apparent age of the water parcel calculated as AOU divided by the mean transit time (gamma) from the TTD. LSW intermediate and upper AOUR values are relatively high during the earlier part of the time series, with highest values occuring around 2003-2005, followed by a decline towards 2012 and moderately lower values thereafter.  A modest increase occurs during the deep convection event period of the late 2010s.  The deeper water masses (NEADW and DSOW) have higher AOU than the younger LSW water masses but a lower AOUR.  This indicates that teh deeper water masses have accumulated a larger oxygen deficit over their longer apparent ages, hwile the oxygen utilization rate averaged over their lifetime remains relatively low.  In contrast, the younger LSW water masses have been more recently ventilated and exhibit higher apparent oxygen utilization rates over their shorter apparent ages. 
 
 
 ## Discussion - 

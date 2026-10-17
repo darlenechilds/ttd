@@ -32,11 +32,10 @@ compute_inventory_year <- function(s, year, tracer) {
                        CFC12 = 1e-12,
                        SF6   = 1e-15,
                        OXYGEN   = 1e-6,
+                       AOUR   = 1e-6,
                        stop("Unknown tracer"))
   
   inv <- inv * conversion
-  
-  
   
   return(inv)
 }

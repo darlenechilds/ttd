@@ -61,7 +61,7 @@
    # neadw <- d[d$sigma0 > 27.81 & d$sigma0 < 27.89,]
    # dsow <- d[d$sigma0 > 27.89,]
    
-   # # Zou et al 2024
+   # # Zou et al 2024, 2020
    surf <- d[d$sigma0 > 27 & d$sigma0 < 27.69 & d$CTDSAL < 34.9,]
    lsw_int <- d[d$sigma0 > 27.7 & d$sigma0 < 27.8 & d$CTDSAL < 34.9,]
    neadw <- d[d$sigma0 > 27.81 & d$sigma0 < 27.89,]

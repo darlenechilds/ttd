@@ -8,7 +8,7 @@
 # Outputs:  data/intermed/
 # 
 # Notes:  for now using LRs model based on f12 observed saturation, 
-#     Improvments/updates include:
+#     Improvements/updates include:
 #       obtain lsw sigma2 limits for 2017-2026
 #       look at sf6 atm input, cal solubilites and rerun model 
 #       get MLD data, currently using digitize data from IY2024
@@ -20,13 +20,14 @@ source("R/get_df12_dt.r")
 
 atm_f12 <- read.csv("data/processed/noaa_f12_atm.csv")
 f12 <- read.csv("data/processed/ocads_clean_f12.csv")
+
 # diditized mld4 model from Raimondi et al., 2023, Fig S2
 mld4 <- read.csv("archive/data/raw/Raimondi_MLD_S2.csv", header = F)
 names(mld4) <- c("yr","mld")
 
 sat_f12_obs <- get_lsw_f12sat(f12)
-#compare with raminondis digitized data
-sat_dig <- read.csv("archive/data/raw/Raimondi_obs_f12_sat_Fig2.csv")
+# compare with Raimondi digitized data
+# sat_dig <- read.csv("archive/data/raw/Raimondi_obs_f12_sat_Fig2.csv")
 # plot(sat_dig$yr,sat_dig$obs_f12_sat, ylim = c(40,110))
 # points(sat_f12_obs$yr,sat_f12_obs$f12_sat, col = "blue")
 

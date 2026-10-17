@@ -39,7 +39,7 @@ par(mfrow = c(2,1), mar = c(3, 4, 2, 1) + 0.1)
 f12_plot_gamma(f12)
 sf6_plot_gamma(sf6)
 
-write.csv(f12, "data/results/f12_gamma.csv", row.names = F)
-write.csv(sf6, "data/results/sf6_gamma.csv", row.names = F)
+# write.csv(f12, "data/results/f12_gamma.csv", row.names = F)
+# write.csv(sf6, "data/results/sf6_gamma.csv", row.names = F)
 
 
