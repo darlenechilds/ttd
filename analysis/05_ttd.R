@@ -21,10 +21,11 @@ source("R/sf6_plot_gamma.r")
 source("R/deep_conv_yrs.r")
 
 # C_star - input to the system  
-cO<- read.csv("data/intermed/recon_surf_history.csv")
+cO<- read.csv("data/intermed/recon_surf_history_cfc_model.csv")
+
 #approx function
-cO_fun_xeff_f12 <- approxfun(cO$f12_sat_model.yr, cO$f12_C_star_xeff, rule = 1)  
-cO_fun_xeff_sf6 <- approxfun(cO$f12_sat_model.yr, cO$sf6_C_star_xeff, rule = 1)  
+cO_fun_xeff_f12 <- approxfun(cO$yr, cO$CFC12, rule = 1)  
+cO_fun_xeff_sf6 <- approxfun(cO$yr, cO$SF6, rule = 1)  
 
 # load tracer data
 d_f12 <- read.csv("data/processed/ocads_clean_f12.csv")

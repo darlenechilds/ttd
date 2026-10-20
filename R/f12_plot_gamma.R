@@ -16,7 +16,7 @@
 #       get MLD data, TS data, currently using digitize data from IY2024
 # ==========================================================
 
- f12_plot_gamma <- function(f12){
+ f12_plot_gamma <- function(d){
    
    d$yr <- substr(d$DATE,1,4) 
    # get lsw centre
@@ -27,17 +27,18 @@
    d$theta <- swTheta(d$CTDSAL,d$CTDTMP,d$CTDPRS,referencePressure = 0)
    d$sigma2 <- swSigma2(d$CTDSAL,d$theta,d$CTDPRS)
    d$sigma0 <- swSigma0(d$CTDSAL,d$theta,d$CTDPRS)
-   #get water masses
-   # surf <- d[d$CTDPRS > 10 & d$CTDPRS < 200,]
-   # lsw_int <- d[d$CTDPRS > 200 & d$CTDPRS < 2000,]
-   # neadw <- d[d$sigma2 > 36.965 & d$sigma2 < 37.015,]
-   # dsow <- d[d$CTDPRS > 3480,]
    
-   # # Zou et al 2024
-   surf <- d[d$sigma0 > 27 & d$sigma0 < 27.69 & d$CTDSAL < 34.9,]
-   lsw_int <- d[d$sigma0 > 27.7 & d$sigma0 < 27.8 & d$CTDSAL < 34.9,]
-   neadw <- d[d$sigma0 > 27.81 & d$sigma0 < 27.89,]
-   dsow <- d[d$sigma0 > 27.89,]
+   #get water masses
+   surf <- d[d$CTDPRS > 10 & d$CTDPRS < 200,]
+   lsw_int <- d[d$CTDPRS > 200 & d$CTDPRS < 2000,]
+   neadw <- d[d$sigma2 > 36.965 & d$sigma2 < 37.015,]
+   dsow <- d[d$CTDPRS > 3480,]
+   
+   # Zou et al 2024/2020
+   # surf <- d[d$sigma0 > 27 & d$sigma0 < 27.69 & d$CTDSAL < 34.9,]
+   # lsw_int <- d[d$sigma0 > 27.7 & d$sigma0 < 27.8 & d$CTDSAL < 34.9,]
+   # neadw <- d[d$sigma0 > 27.81 & d$sigma0 < 27.89,]
+   # dsow <- d[d$sigma0 > 27.89,]
    
    
    #means for each water mass for each year

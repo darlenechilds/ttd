@@ -95,4 +95,4 @@ mtext("SF6 Measurements (fmol kg-1)", side = 3, outer = TRUE, line = 1.5, cex = 
 # dev.off()
 
 
-
+# ---- Shared horizontal palette underneath ---- to do
