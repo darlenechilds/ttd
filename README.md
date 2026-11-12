@@ -1,6 +1,6 @@
 # Labrador Sea Transient Tracer Distributions (TTD)
 
-R code is used to estimate water-mass age (time elapsed since the waer was last in contact with the ocean surface) from measurements of transient tracers such as sulfur hexafluoride (SF₆) and chlorofluorocarbon-12 (CFC-12) and applying the Inverse Gaussian Transit Time Distribution (IG-TTD) approach.
+R code is used to estimate water-mass age (time elapsed since the water was last in contact with the ocean surface) from measurements of transient tracers such as sulfur hexafluoride (SF₆) and chlorofluorocarbon-12 (CFC-12) and applying the Inverse Gaussian Transit Time Distribution (IG-TTD) approach.
 
 The analysis uses measurements of SF₆,  CFC-12, and dissolved oxygen from the Labrador Sea, collected along the AR7W hydrographic section. These tracers are used to investigate the ventilation and evolution of Labrador Sea water masses over time.
 

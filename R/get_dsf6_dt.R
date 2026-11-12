@@ -1,15 +1,15 @@
 # ==========================================================
-# Function: get_df12_dt.R()
+# Function: get_dsf6_dt.R()
 # Project: ttd
-# Purpose: Calculate f12 first derivative of the atmospheric input function 
+# Purpose: Calculate sf6 first derivative of the atmospheric input function 
 # ==========================================================
 
-get_df12_dt <- function(atm_f12){
-  atm_f12$yr <- floor(atm_f12$YEAR)
-  annual <- aggregate(CFC12 ~ yr,
-                      data = atm_f12,
+get_dsf6_dt <- function(atm_sf6){
+  atm_sf6$yr <- floor(atm_sf6$YEAR)
+  annual <- aggregate(SF6 ~ yr,
+                      data = atm_sf6,
                       FUN = mean)
-  annual$dc_dt <- c(NA, diff(annual$CFC12) / diff(annual$yr))
+  annual$dc_dt <- c(NA, diff(annual$SF6) / diff(annual$yr))
   
   annual
 }

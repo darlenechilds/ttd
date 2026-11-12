@@ -21,7 +21,30 @@ source("R/sf6_plot_gamma.r")
 source("R/deep_conv_yrs.r")
 
 # C_star - input to the system  
-cO<- read.csv("data/intermed/recon_surf_history_cfc_model.csv")
+scenario <- "sat80"
+  
+if (scenario == "sat90") {
+  cO<- read.csv("data/intermed/recon_surf_history_sat90.csv")
+  
+} else if (scenario == "sat80") {
+  cO<- read.csv("data/intermed/recon_surf_history_sat80.csv")
+  
+} else if (scenario == "sat100") {
+  cO<- read.csv("data/intermed/recon_surf_history_sat100.csv")
+  
+} else if (scenario == "cfc_model") {
+  cO<- read.csv("data/intermed/recon_surf_history_cfc_model.csv")
+  
+} else if (scenario == "sf6_model") {
+  cO<- read.csv("data/intermed/recon_surf_history_sf6_model.csv")
+  
+} else if (scenario == "sf6_model_trans") {
+  cO<- read.csv("data/intermed/recon_surf_history_sf6_model_trans.csv")
+
+} else {
+  stop("Unknown saturation scenario.")
+}
+
 
 #approx function
 cO_fun_xeff_f12 <- approxfun(cO$yr, cO$CFC12, rule = 1)  
@@ -43,4 +66,6 @@ sf6_plot_gamma(sf6)
 # write.csv(f12, "data/results/f12_gamma.csv", row.names = F)
 # write.csv(sf6, "data/results/sf6_gamma.csv", row.names = F)
 
+write.csv(f12, paste0("data/results/f12_gamma_", scenario, ".csv"),row.names = FALSE)
+write.csv(sf6, paste0("data/results/sf6_gamma_", scenario, ".csv"),row.names = FALSE)
 

@@ -82,33 +82,58 @@ $$
 #### Mean profiles and Inventory Calculations
 
 #### Uncertanties
-"Sensitivity of the inferred mean age and Cant concentrations to the assumed TTD width was evaluated..."
+The ttd method rely on the assumptions that the ttd takes the shape of an inverse Gaussian function, the ratio of the width (delta) to teh mean age (gamma) reflects the mixing process in the area and can be constrained using 2 transient tracers (cfc12 adn sf6) and the tracers saturation in the surface is either fixed across time  (Terenzi et al 2007, Wallace and Lazier 1988, smethie and Fine 2001, Guo et al., 2006) or a time varying saturation (Raimondi et al 2023).  This section provided a sensitivity analysis of the TTD derived water mass ages to delta/gamma ratios and tracer saturation assumptions.  Further, it will demonstrate how a decline in atmospheric CFC12 affects the derived ttd variables. 
 
+## Sensitivity Anaysis of Gamma to tracer saturation assumption. 
+We investigated 2 approaches; fixed saturation (80%, 90%, 100%) and a time varying saturation using the MLR model (Raimondi et al., 2023) to estimate the saturation from convection depth, atmospheric increase and observed saturation to model saturation before tracer measurements were available.  Three time varying scenarios were investigated; 1. cfc12 saturation estimated using the MLR model to include cfc saturation observations, 2. sf6 saturation estimated using the MLR model to include sf6 saturation observation. and a third model that estimated sf6 saturation using the coefficients from teh cfc12 mlr model.  As the uncertainty is much higher in the sf6 measurements (0.02 fmol kg-1 vs 0.005 pmol kg-1) this scenario was used as an additional assessment on how the uncertainty of the measurements affects ttd derived variables.  
+
+Coefficients from the results of the cfc12 mlr model were applied to the sf6 observations.   A further analysis was conducted to examine how the uncertainty in the sf6 measurements propagates through through the ttd  model. Two approaches were compared; a) fitting the MLR directly to sf6 measurements to derive time-varying sf6 saturation, and b) applying the coefficients from the CFC-12 MLR model to the SF₆ observations to estimate time-varying SF₆ saturation
+
+```{r Gamma f12 Uncertainty, echo=FALSE}
+tr <- "f12"
+source("analysis/sandbox/gamma_uncert.r")
+```
+
+```{r Gamma f12 Uncertainty, echo=FALSE}
+tr <- "sf6"
+source("analysis/sandbox/gamma_uncert.r")
+```
+
+# delta/gamma
+"Sensitivity of the inferred mean age and Cant concentrations to the assumed TTD width was evaluated..."
 To evaluate the sensitivity of the mean ages and cant calculations we preformed the calculations with different mixing scenarios (delta/gamma) and different surface saturation of CFC12 and SF6.  
 
 ## Results
 ### CFC12 and SF6 Measurements
-```{r Measured Results, echo=FALSE}
+```{r Measured SF6 Results, echo=FALSE}
+library(oce)
+source("analysis/sandbox/plot_sections_sf6.r")
+
+```
+Figure xx; Section plots of sf6 measurements along the AR7W woce monitoring line, 2012-2026.
+
+```{r Measured SF6 Results, echo=FALSE}
 library(oce)
 source("R/plot_conc.r")
 source("R/deep_conv_yrs.r")
-source("analysis/sandbox/plot_sections_sf6.r")
-# par(mfrow = c(2,1), mar = c(3, 4, 2, 1) + 0.1)
-# d <- read.csv("data/processed/ocads_clean_f12.csv")
-# plot_conc(d,"CFC12")
-# d <- read.csv("data/processed/ocads_clean_sf6.csv")
-# plot_conc(d,"SF6")
+par(mfrow = c(2,1), mar = c(3, 4, 2, 1) + 0.1)
+d <- read.csv("data/processed/ocads_clean_f12.csv")
+plot_conc(d,"CFC12")
+d <- read.csv("data/processed/ocads_clean_sf6.csv")
+plot_conc(d,"SF6")
 # plot_sections(d)
 
 ```
-Figure xx, plots concentrations of SF6 adn CFC12 for 4 watermasses from 1993 - 2026 and 2012 - 2010 for cfc12 adn sf6 respectively, shaded areas indicate convection depth was greater than 1100 meters.  CFC12 has been measured and reported on from 1986-2015 (wallace et al., 19xx, azetsu-scott et al., 2003, 2005, raimondi et al., 2023).  From 2015 onward, CFC-12 concentrations exhibit a decreasing range across the water column, with concentrations among the different water masses becoming increasingly similar. This convergence is consistent with the decline in atmospheric CFC-12 concentrations, which reduces the tracer concentration available to newly ventilated waters and weakens the concentration contrast between recently ventilated and older water masses.  In contrast, sf6 concentrations increase across all water masses between 2012-2026 where the largest increase is observed in the upper LSW. The difference in behaviour of these two tracers in the water column of the central labrador sea, reflect their different atmospheric histories. While, declining atmospheric CFC-12 concentrations have contributed to a narrowing of the concentration range among water masses, the continued atmospheric increase in SF6 supports progressively higher concentrations in newly ventilated waters and throughout the water column.  These measurements highlight the increasing limitations of CFC-12 for resolving recent ventilation.  
+
+
+Figure xx, plots concentrations of SF6 and CFC12 for 4 watermasses from 1993 - 2026 and 2012 - 2010 for cfc12 adn sf6 respectively, shaded areas indicate convection depth was greater than 1100 meters.  CFC12 has been measured and reported on from 1986-2015 (wallace et al., 19xx, azetsu-scott et al., 2003, 2005, raimondi et al., 2023).  From 2015 onward, CFC-12 concentrations exhibit a decreasing range across the water column, with concentrations among the different water masses becoming increasingly similar. This convergence is consistent with the decline in atmospheric CFC-12 concentrations, which reduces the tracer concentration available to newly ventilated waters and weakens the concentration contrast between recently ventilated and older water masses.  In contrast, sf6 concentrations increase across all water masses between 2012-2026 where the largest increase is observed in the upper LSW. The difference in behaviour of these two tracers in the water column of the central labrador sea, reflect their different atmospheric histories. While, declining atmospheric CFC-12 concentrations have contributed to a narrowing of the concentration range among water masses, the continued atmospheric increase in SF6 supports progressively higher concentrations in newly ventilated waters and throughout the water column.  These measurements highlight the increasing limitations of CFC-12 for resolving recent ventilation.  
 
 ```{r Gamma, echo=FALSE}
 library(oce)
 source("analysis/05_ttd.r")
 ```
 
-Measurements of both cfc12 and sf6 were used to compute gamma, the mean age of the ttd distribution using equations xx and xx (figure xx).  The oldest water mass is the NEADW which is around 100 years old using both the cfc12 and sf6 data to compute the gamma, however in the sf6 dataset this water mass incresaed to ~140 years.  The DSOW is decreasing in the cfc12 data set but remains steady when using the sf6 dataset for the more recent years (2022-2026).  Recently, the ventalation of hte LSW has been shut off (references from iy), and hte LSW intermediate water can also seen to be increasing in age in the sf6 data but not the cfc12.  The contrast in mean ages computed from both tracers further illustrate that CFC12 may not be a reliable tracer for dating recent ventilation events.  This was investigated by looking at the direction (younger or older) magnitude between the tracers by quantifying the absolute difference between the tracer derived gamma estimates (delta_gama = gamma_sf6 -  gamma_cfc12) and the computing the root mean squared  error (RMSE)  for each water mass for each year.  From 2022 the range of both delta/gamma and rmse increases with the largest gradient observed in the NEADW water mass.  
+Measurements of both cfc12 and sf6 were used to compute gamma, the mean age of the ttd distribution using equations xx and xx (figure xx).  The oldest water mass is the NEADW which is around 100 years old using both the cfc12 and sf6 data to compute the gamma, however in the sf6 data set this water mass increased to ~140 years.  The DSOW is decreasing in the cfc12 data set but remains steady when using the sf6 data set for the more recent years (2022-2026).  Recently, the ventilation of the LSW has been shut off (references from iy), and the LSW intermediate water can also seen to be increasing in age in the sf6 data but not the cfc12.  The contrast in mean ages computed from both tracers further illustrate that CFC12 may not be a reliable tracer for dating recent ventilation events.  This was investigated by looking at the direction (younger or older) magnitude between the tracers by quantifying the absolute difference between the tracer derived gamma estimates (delta_gama = gamma_sf6 -  gamma_cfc12) and the computing the root mean squared  error (RMSE)  for each water mass for each year.  From 2022 the range of both delta/gamma and rmse increases with the largest gradient observed in the NEADW water mass.  
 
 ```{r Gamma Validation, echo=FALSE}
 library(oce)

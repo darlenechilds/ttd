@@ -29,7 +29,7 @@ get_lsw_sf6sat <- function(sf6) {
   }
   
   s$sf6_f <-sf6_solubility(s$CT,s$SA)
-  s$sf6_C_star <- s$sf6_f*(s$sf6_air/ 1e12)*1e12
+  s$sf6_C_star <- s$sf6_f*(s$sf6_air/ 1e12)*1e15
   s$sf6_sat <- s$SF6/s$sf6_C_star*100
   
   

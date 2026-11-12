@@ -22,11 +22,16 @@ fit_tracer_saturation <- function(
   d <- d[c("yr", sat_col, "dc_dt", mld_fit_col)]
   
   names(d) <- c("yr", "sat", "dc_dt", "mld")
+   
+  # if (tracer == "f12") {
+  #   # get % before f12atm starts to decrease, 2010
+  #   d <- d[1:16, ]
+  # }
   
-  d_model <- d[complete.cases(d), ]
+  d_mlr <- d[complete.cases(d), ]
   
   # 2. Fit multiple linear regression
-  model <- lm(sat ~ dc_dt + mld, data = d_model)
+  model <- lm(sat ~ dc_dt + mld, data = d_mlr)
   print(summary(model))
   
   # 3. Prepare historical predictions
@@ -46,5 +51,5 @@ fit_tracer_saturation <- function(
   # write.csv(out, output_file, row.names = FALSE)
   
   # Return model and data for further analysis
-  invisible(list(model = model,fit_data = d_model,predictions = pred))
+  invisible(list(model = model,fit_data = d_mlr,predictions = pred))
 }

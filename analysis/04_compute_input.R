@@ -15,22 +15,36 @@
 source("R/f12_solubility.r")
 source("R/sf6_solubility.r")
 
-# 1. Read atmospheric histories
+# 1. Read data
 
-f12 <- read.csv("data/intermed/tv_f12_saturation.csv")
-sf6 <- read.csv("data/processed/noaa_sf6_atm.csv")
+# % saturation
+f12_tv_sat <- read.csv("data/intermed/tv_f12_saturation.csv")
+sf6_tv_sat <- read.csv("data/intermed/tv_sf6_saturation.csv")
+sf6trans_tv_sat <- read.csv("data/intermed/tv_sf6trans_saturation.csv")
 
-# Add early years to match the CFC-12 history
-sf6_pre <- data.frame(YEAR = 1949:1952, SF6 = rep(0, 4))
-sf6 <- rbind(sf6_pre, sf6)
+# choose Saturation input
+sat <- f12_tv_sat
+
+# historical atm 
+sf6_atm <- read.csv("data/processed/noaa_sf6_atm.csv")
+pre <- data.frame(YEAR = 1949:1952, SF6 = rep(0, 4))
+pre$YEAR <- pre$YEAR+0.5
+sf6_atm <- rbind(pre, sf6_atm)
+sf6_atm$yr <- floor(sf6_atm$YEAR)
+
+f12_atm <- read.csv("data/processed/noaa_f12_atm.csv")
+f12_atm$yr <- floor(f12_atm$YEAR)
 
 # Annual mean atmospheric SF6 mixing ratio
-sf6$yr <- floor(sf6$YEAR)
-sf6 <- aggregate(SF6 ~ yr, data = sf6, FUN = mean)
+atm <- merge(f12_atm,sf6_atm, by = "yr")
+
+atm_cfc12 <- aggregate(CFC12 ~ yr, data = atm, FUN = mean)
+atm_sf6 <- aggregate(SF6 ~ yr, data = atm, FUN = mean)
 
 # Join atmospheric histories
-atm <- merge(f12, sf6, by = "yr", all.x = TRUE)
-d <- atm
+d <- merge(sat, atm_cfc12, by = "yr", all.x = TRUE)
+d <- merge(d, atm_sf6, by = "yr", all.x = TRUE)
+
 
 # 2. Read historical temperature and salinity
 es <- read.csv("archive/data/raw/sal_Fig8_Yashayaev2023.csv")
@@ -39,11 +53,10 @@ es$yr <- floor(es$x)
 et$yr <- floor(et$x)
 
 ts <- merge(et, es, by = "yr")
-
 ts <- data.frame(yr = ts$yr, CT = ts$y.x,  SA = ts$y.y)
 
 # Match temperature and salinity to atmospheric years
-d <- merge(atm, ts, by = "yr", all.x = TRUE)
+d <- merge(d, ts, by = "yr", all.x = TRUE)
 d <- d[order(d$yr), ]
 
 # Check for missing historical T/S values
@@ -53,7 +66,7 @@ if (anyNA(d$CT) || anyNA(d$SA)) {
 
 # 3. Choose saturation scenario
 
-scenario <- "cfc_model"
+scenario <- "sat100"
 
 # Saturation values expressed as percentages
 if (scenario == "sat90") {
@@ -63,14 +76,22 @@ if (scenario == "sat90") {
 } else if (scenario == "sat80") {
   sat_f12 <- rep(80, nrow(d))
   sat_sf6 <- rep(80, nrow(d))
+
+  } else if (scenario == "sat100") {
+  sat_f12 <- rep(100, nrow(d))
+  sat_sf6 <- rep(100, nrow(d))
   
 } else if (scenario == "cfc_model") {
   sat_f12 <- d$f12_sat_mod
-  sat_sf6 <- d$f12_sat_mod
+  # sat_sf6 <- d$f12_sat_mod
   
-} else if (scenario == "separate") {
-  sat_f12 <- d$f12_sat_mod
+} else if (scenario == "sf6_model") {
+  # sat_f12 <- d$f12_sat_mod
   sat_sf6 <- d$sf6_sat_mod
+
+} else if (scenario == "sf6_model_trans") {
+  # sat_f12 <- d$f12_sat_mod
+  sat_sf6 <- d$sf6_sat_transferred
   
 } else {
   stop("Unknown saturation scenario.")
@@ -95,8 +116,13 @@ d$Cstar_f12 <- d$F_f12 * (d$xeff_f12 / 1e12) * 1e12
 d$Cstar_sf6 <- d$F_sf6 * (d$xeff_sf6 / 1e12) * 1e15
 
 # 7. Save the reconstructed surface history
+out <- data.frame(yr = d$yr, CFC12 = d$Cstar_f12, SF6 = d$Cstar_sf6)
 
-out <- data.frame(yr = d$yr, CFC12 = d$Cstar_f12,  SF6 = d$Cstar_sf6)
+#cfc12
+# out <- data.frame(yr = d$yr, CFC12 = d$Cstar_f12)
+#sf6 
+# out <- data.frame(yr = d$yr,  SF6 = d$Cstar_sf6)
+
 
 # Check output before saving
 print(head(out))
@@ -104,6 +130,6 @@ print(tail(out))
 plot(out$yr,out$CFC12)
 plot(out$yr,out$SF6)
 
-# write.csv(out, paste0("data/intermed/recon_surf_history_", scenario, ".csv"),row.names = FALSE)
+write.csv(out, paste0("data/intermed/recon_surf_history_", scenario, ".csv"),row.names = FALSE)
 
 

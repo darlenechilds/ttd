@@ -38,20 +38,20 @@ urls <- d$url
 ocads_list <- lapply(urls, read_ocads_file)  # read every OCADS file
 ocads <- do.call(rbind, ocads_list)  # combine into one dataframe
 saveRDS(ocads, "data/processed/ocads.rds")  #Save ocads data
-d <- readRDS("data/processed/ocads.rds")  
+d <- readRDS("data/processed/ocads.rds")
 }
 
 # #get/clean O2 data
 # o2 <- clean_o2(d)
 
 #get/clean tracer data
-f12 <- clean_tracer_cfc12(d)
+# f12 <- clean_tracer_cfc12(d)
 sf6 <- clean_tracer_sf6(d)
 # 
 #add 2026 data from SRC and add to datafile
-f12_2026 <- get_2026_data("f12")
+# f12_2026 <- get_2026_data("f12")
 sf6_2026 <- get_2026_data("sf6")
-f12 <- rbind(f12,f12_2026)
+# f12 <- rbind(f12,f12_2026)
 sf6 <- rbind(sf6,sf6_2026)
 
 #get/clean carbon data
@@ -65,7 +65,7 @@ sf6 <- rbind(sf6,sf6_2026)
 
 #save datasets
 # write.csv(o2,"data/processed/ocads_clean_o2.csv", row.names = F)
-write.csv(f12,"data/processed/ocads_clean_f12.csv", row.names = F)
+# write.csv(f12,"data/processed/ocads_clean_f12.csv", row.names = F)
 write.csv(sf6,"data/processed/ocads_clean_sf6.csv", row.names = F)
 # write.csv(ta,"data/processed/ocads_clean_ta.csv", row.names = F)
 # write.csv(tic,"data/processed/ocads_clean_tic.csv", row.names = F)
