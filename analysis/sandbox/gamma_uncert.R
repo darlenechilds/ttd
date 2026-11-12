@@ -2,7 +2,7 @@
 
 d_all <- read.csv("data/results/all_results_uncert.csv")
 
-tr <- "sf6"
+# tr <- "f12"
 d <- d_all[d_all$tracer == tr, ]
 uwm <- unique(d$water_mass)
 
@@ -17,7 +17,7 @@ for (j in seq_along(uwm)) {
   cols <- 1:length(scenarios)
   
   plot(NA, 
-       xlim =c(2010,2027),
+       xlim =c(1992,2027),
        ylim = range(d_wm$Gamma, na.rm = T),
        xlab = "Year", 
        ylab = expression(Gamma~"(years)"),  

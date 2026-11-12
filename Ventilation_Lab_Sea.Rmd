@@ -82,22 +82,38 @@ $$
 #### Mean profiles and Inventory Calculations
 
 #### Uncertanties
-The ttd method rely on the assumptions that the ttd takes the shape of an inverse Gaussian function, the ratio of the width (delta) to teh mean age (gamma) reflects the mixing process in the area and can be constrained using 2 transient tracers (cfc12 adn sf6) and the tracers saturation in the surface is either fixed across time  (Terenzi et al 2007, Wallace and Lazier 1988, smethie and Fine 2001, Guo et al., 2006) or a time varying saturation (Raimondi et al 2023).  This section provided a sensitivity analysis of the TTD derived water mass ages to delta/gamma ratios and tracer saturation assumptions.  Further, it will demonstrate how a decline in atmospheric CFC12 affects the derived ttd variables. 
+The transit time distribution (TTD) method relies on several assumptions; the TTD is represented by an inverse Gaussian distribution, the ratio of the width (delta) to the mean age (gamma) adequately describes the mixing characteristics of the water mass and that the surface saturation of the transient tracers can be represented by either a constant value or a time-varying parametrization (Terenzi et al 2007, Wallace and Lazier 1988, Smethie and Fine 2001, Guo et al., 2006, Raimondi et al 2023).  
 
-## Sensitivity Anaysis of Gamma to tracer saturation assumption. 
-We investigated 2 approaches; fixed saturation (80%, 90%, 100%) and a time varying saturation using the MLR model (Raimondi et al., 2023) to estimate the saturation from convection depth, atmospheric increase and observed saturation to model saturation before tracer measurements were available.  Three time varying scenarios were investigated; 1. cfc12 saturation estimated using the MLR model to include cfc saturation observations, 2. sf6 saturation estimated using the MLR model to include sf6 saturation observation. and a third model that estimated sf6 saturation using the coefficients from teh cfc12 mlr model.  As the uncertainty is much higher in the sf6 measurements (0.02 fmol kg-1 vs 0.005 pmol kg-1) this scenario was used as an additional assessment on how the uncertainty of the measurements affects ttd derived variables.  
+A sensitivity analysis was conducted to examine how assumptions regarding tracer saturation and the delta/gamma ratio influence TTD-derived water mass ages.  How changes in the atmospheric history of CFC-12 affected the sensitivity of the derived TTD variables to these assumptions were also investigated.  
 
-Coefficients from the results of the cfc12 mlr model were applied to the sf6 observations.   A further analysis was conducted to examine how the uncertainty in the sf6 measurements propagates through through the ttd  model. Two approaches were compared; a) fitting the MLR directly to sf6 measurements to derive time-varying sf6 saturation, and b) applying the coefficients from the CFC-12 MLR model to the SF₆ observations to estimate time-varying SF₆ saturation
+## Sensitivity  of Gamma to tracer saturation assumptions
+Two approaches to representing surface tracer saturation were investigates; fixed saturation values (80%, 90%, 100%) and time-varying saturation estimated using the multiple linear regression (MLR) approach of Raimondi et al., (2023).
+
+Three time-varying saturation scenarios were examined; 1) CFC-12 saturation estimated using an MLR model calibrated with CFC-12 saturation observations, 2) SF6 saturation estimated using an MLR model calibrated with SF6 saturation observation and 3) sf6 saturation estimated by applying the coefficients derived from the CFC-12 MLR model to the SF6 observations.  The third provides an additional assessment of the sensitivity of the TTD-derived ages to the choice of saturation parametrization. 
+
 
 ```{r Gamma f12 Uncertainty, echo=FALSE}
 tr <- "f12"
 source("analysis/sandbox/gamma_uncert.r")
 ```
 
-```{r Gamma f12 Uncertainty, echo=FALSE}
+```{r Gamma sf6 Uncertainty, echo=FALSE}
 tr <- "sf6"
 source("analysis/sandbox/gamma_uncert.r")
 ```
+
+```{r Gamma f12 table, echo=FALSE}
+source("analysis/00_uncertanty_analysis.r")
+d_f12_summary
+d_sf6_summary
+```
+
+The CFC-12 saturation assumptions produced increasingly different inferred ages in recent years for most water masses (figure xx), whereas the differences between sf6 saturation assumptions remained relatively consistent over the time series. To quantify this sensitivity, the mean absolute differences in inferred water mass ages were computed for each saturation scenario relative to the 80% saturation baseline.  For CFC-12, the mean absolute difference were further evaluated over three periods (early, transition and recent) to investigate potential changes in sensitivity associated with the recent decline in atmospheric cfc-12 mixing ratios. All four water masses were sensitive to the fixed saturation assumptions over time where the NEADW water mass showed the greatest sensitivity.  The time-varying CFC model behaved differently between the 80% baseline and the time varying CFC-12  model which generally showed a decrease over time.  
+
+For sf6, mean absolute difference in inferred water mass ages were calculated over the full record (n = 13 years).  As observed for the CFC-12, sensitivity to saturation assumptions varied among water masses with the largest differences occurring in NEADW and the smallest in the upper LSW>  the differences between the 80% and 90% saturation scenarios ranges from 1 to 24 years, increasing to 3 - 47 years between the 80% and 100%.  The time-varying saturation scenario produced smaller differences relative to the 80% baseline.  Applying the CFC-12 MLR coefficients to sf6 observations resulted in the smallest differences across all water masses.  
+
+
+
 
 # delta/gamma
 "Sensitivity of the inferred mean age and Cant concentrations to the assumed TTD width was evaluated..."
@@ -105,7 +121,7 @@ To evaluate the sensitivity of the mean ages and cant calculations we preformed 
 
 ## Results
 ### CFC12 and SF6 Measurements
-```{r Measured SF6 Results, echo=FALSE}
+```{r Measured SF6 Section Results, echo=FALSE}
 library(oce)
 source("analysis/sandbox/plot_sections_sf6.r")
 
