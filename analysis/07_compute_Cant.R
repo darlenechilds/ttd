@@ -15,7 +15,15 @@ source("R/compute_pco2_input.r")
 library(zoo)
 library(seacarb)
 
-d <- read.csv("data/results/sf6_gamma.csv")  
+# tracer
+tr <- "SF6"
+
+if(tr== "CFC12"){
+  d <- read.csv("data/results/f12_gamma_sat80.csv")
+} else if(tr== "SF6"){
+  d <- read.csv("data/results/sf6_gamma_sat80.csv")
+}
+
 co2_atm <- read.csv("data/processed/noaa_pco2_atm.csv", stringsAsFactors = F)
 e <- get_IYs_TS()
 
@@ -24,8 +32,6 @@ co2_atm <- compute_pco2_input(co2_atm,e)  # dic_Cant umol per kg
 cO_fun <- approxfun(co2_atm$year, co2_atm$dic_cant, rule = 1)   #function to approx dic_cant between yrs
 
 ratio <- 1.8
-
-
 
 uyr <- unique(d$yr)
 s <- NULL
@@ -51,4 +57,10 @@ for (j in uyr){
 # plot(lr$Cant,-lr$CTDPRS)
 # points(s_yr$Cant,-s_yr$CTDPRS, col = "red")
 # 
-write.csv(s, "data/results/sf6_cant.csv", row.names = F)
+if(tr== "CFC12"){
+  write.csv(s, "data/results/f12_80gamma_cant.csv", row.names = F)
+} else if(tr== "SF6"){
+  write.csv(s, "data/results/sf6_80gamma_cant.csv", row.names = F)
+}
+
+

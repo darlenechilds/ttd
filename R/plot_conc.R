@@ -50,10 +50,10 @@
    d$sigma0 <- swSigma0(d$CTDSAL,d$theta,d$CTDPRS)
    
    #get water masses
-   # surf <- d[d$CTDPRS > 10 & d$CTDPRS < 200,]
-   # lsw_int <- d[d$CTDPRS > 200 & d$CTDPRS < 2000,]
-   # neadw <- d[d$sigma2 > 36.965 & d$sigma2 < 37.015,]
-   # dsow <- d[d$CTDPRS > 3480,]
+   surf <- d[d$CTDPRS > 10 & d$CTDPRS < 200,]
+   lsw_int <- d[d$CTDPRS > 200 & d$CTDPRS < 2000,]
+   neadw <- d[d$sigma2 > 36.965 & d$sigma2 < 37.015,]
+   dsow <- d[d$CTDPRS > 3480,]
    
    # Zou et al 2020
    # surf <- d[d$sigma0 > 27.32 & d$sigma0 < 27.69,]
@@ -62,10 +62,10 @@
    # dsow <- d[d$sigma0 > 27.89,]
    
    # # Zou et al 2024, 2020
-   surf <- d[d$sigma0 > 27 & d$sigma0 < 27.69 & d$CTDSAL < 34.9,]
-   lsw_int <- d[d$sigma0 > 27.7 & d$sigma0 < 27.8 & d$CTDSAL < 34.9,]
-   neadw <- d[d$sigma0 > 27.81 & d$sigma0 < 27.89,]
-   dsow <- d[d$sigma0 > 27.89,]
+   # surf <- d[d$sigma0 > 27 & d$sigma0 < 27.69 & d$CTDSAL < 34.9,]
+   # lsw_int <- d[d$sigma0 > 27.7 & d$sigma0 < 27.8 & d$CTDSAL < 34.9,]
+   # neadw <- d[d$sigma0 > 27.81 & d$sigma0 < 27.89,]
+   # dsow <- d[d$sigma0 > 27.89,]
    # 
    
    
@@ -76,11 +76,7 @@
    neadw_ave <- aggregate(reformulate("yr", response = tracer), data = neadw, FUN = mean)
    dsow_ave <- aggregate(reformulate("yr", response = tracer), data = dsow, FUN = mean)
    
-   
-   
-   
    #plot each water mass
-   
    plot(surf_ave$yr,surf_ave[[tracer]], ylim = ylim, xlim = c(1992,2026), pch = 16, type = "b", xlab = "Year", ylab = ylab)
    deep_conv_yrs()
    

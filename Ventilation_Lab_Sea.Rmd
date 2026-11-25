@@ -19,6 +19,8 @@ Ventilation is the process of transporting atmospheric gases from the surface in
 
 The Bedford Institute of Oceanography (BIO)/Department of Fisheries and Oceans (DFO) have maintained a important WOCE/CLIVAR/GOSHIP transect line (AR7W) since 1992.  Expeditions occur primarily in May in an attempt to capture the end of the wintertime deep convection.  Measurements of cfc12, sf6 and hydrography data (1992–2026) were collected along the repeated hydrography line AR7W and surrounding area, were used to examine changes in Labrador Sea ventilation. We use SF₆ and CFC-12 to estimate water mass age, and combine these estimates with atmospheric CO₂ histories to quantify anthropogenic carbon uptake. Dissolved oxygen observations are used to estimate apparent oxygen utilization rates and examine changes in oxygen consumption associated with the ventilation history. These metrics provide a long-term view of changes in the age, carbon content, and oxygen utilization of Labrador Sea Water.   The derived ventilation metrics are estimated using the modified Inverse Gaussian time transit distribution (IR-TTD) method (Raimondi et al., 2023, Hall et al., 2002, 2004, Waugh et al., 2006).
 
+Objectives of the current paper were to 1) present recent measurements of transient tracers along the AR7W transect line, 2) Determine the moment in time when CFC12 becomes less useful for distinguishing recent ventilation as atmospheric CFC12 declines and 3) to present the TTD derived ventilation variables to assess recent ventilation events of the Labrador Sea.  
+
 
 ```{r Labrador Sea Chart, echo=FALSE}
 library(oce)
@@ -26,11 +28,11 @@ library(ocedata)
 library(marmap)
 
 source("R/plot_lsw_chart.r")
+source("R/get_ar7wline.r")
+
 d <- read.csv("data/processed/ocads_clean_f12.csv")
 plot_lsw_chart(d)
 ```
-
-
 
 ## Data and Methods
 
@@ -78,15 +80,70 @@ $$
   Apparent oxygen utilization rate (AOUR) was calculated as;
     AOUR = [O2$_{sat}$ - O2$_{observed}$]/$\Gamma$
     where, $\Gamma$ is the mean age for the TTD found in equation 1. 
-    
-#### Mean profiles and Inventory Calculations
 
-#### Uncertanties
-The transit time distribution (TTD) method relies on several assumptions; the TTD is represented by an inverse Gaussian distribution, the ratio of the width (delta) to the mean age (gamma) adequately describes the mixing characteristics of the water mass and that the surface saturation of the transient tracers can be represented by either a constant value or a time-varying parametrization (Terenzi et al 2007, Wallace and Lazier 1988, Smethie and Fine 2001, Guo et al., 2006, Raimondi et al 2023).  
+
+## Results
+### CFC12 and SF6 Measurements
+```{r Measured SF6 Section Results, echo=FALSE}
+library(oce)
+source("analysis/sandbox/LSWc_mean_profiles_obs.r")
+
+```
+
+
+Figure xx; Measurements of CFC-12 and SF₆ from the centre of the AR7W line (figure 1) were objectively mapped onto a regular latitude-depth grid, with a horizontal spacing of 0.05° latitude (approximately 5.6 km) and vertical intervals of 5 m. The gridded measurements were then horizontally averaged to produce time-depth series of CFC-12 and SF₆ concentrations spanning 1992-2026 and 2012-2026, respectively.  The tracer timeseries record show the distribution across the water column over time and correspond to the trends in convection depth where deep convection entrains atmospheric gases such as the transient tracers, anthropogenic carbon and oxygen.  Concentrations of CFC12 in the 1990s increase through out the water column, show a well mixed region in the surface to the 2000 dbar which corresponds to the large convection event in the early 90s where the convection depth was 2100m in 1990 adn increased to 2100m in 1993 (Yashayaev et al., 2000, Yashayaev 2007).  From 1994 onward, cold water input gradually weakened convection until 2000, when convection again strengthened, reaching depths between 500 m and 1000 m. During this time, only the upper Labrador Sea Water (LSW) was ventilated (1997–2005), with a large decrease in formation rates from 8 Sv in 1997/99 to less than 1 Sv (1Sv = 106 m3 s-1) in 2003/05 (Rhein et al., 2011). In 2008, winter convection reached 1600 meters, with water densities that hadn't been ventilated since 1994. While subsequent years saw shallower convection around 1000 meters, the winters of 2013/14 and especially 2014/15 saw a resurgence in deep convection (>2100 meters), bringing LSW properties similar to those seen in the 1990s and volumes greater than in 2008 (Rhein et al., 2017).  By this time instrumentation was now equipped to measure both CFC12 and SF6.  Recent data from Yashayaev (2024) highlight developments in the Labrador sea from 2012 to 2023. A dense and cold water mass appeared in 2018 between 700 m and 2000 meters, marking the coldest and densest conditions since 1995.  This is clearly observed in both tracer concentrations as the top 2000 meters is progressively well mixed until after 2020.  The convection depth deepened again to 1600 meters in 2020, cooling the 200–2000 m layer. However, in 2021, convection shallowed to 800 meters, with warming in the intermediate upper layer and a cold LSW remnant persisting below 800 meters. Salinity decreased above 800 meters while increasing below, and record-high freshwater content was recorded between 200–800 meters. In 2022, convection deepened to between 1000 and 2000 meters, but by 2023, it weakened again to 700 meters, the shallowest it has been in 13 years, however the mixed layer remained colder than in 2021.  During this time the CFC12 showed a decrease in concentrations whereas SF6 showed a sharp increase in concentration in the top 1000 meters.  CFC12 in the atmospheric started to decline in the mid 2000s, CFC12 reached its peak mixing ration in 2003  (545.0 ppt) and started to slowly decline reaching 520 ppt in the mid 2010s and by 2022 was 490.  The decrease in the top 2000 meters  in teh early 2020s can be attributed to both the dilution of the 2022 deep convection event along with the oceans surface entraining lower mixing ratios of CFC12 in the atmosphere.  A record freshening event recorded durign this time and is linked to the input of cold arctic water, in colder water the solubilites of gasses increase, therefore this can explain the sudden large increase in surface concentrations of SF6, where both the higher atmospheric concentrations of sf6 and the higher solubilities of this gas exist.  This trend of freshening was observed, with the 34.84 isohaline deepening from 150 meters in 2017 to 1000 meters by 2022. Further, 2021, 2023, and 2011 are the four shallowest convection events since the mid-1980s. The weakening of convection in recent years is attributed to ongoing seawide freshening (Fried et al., 2024, Wei and Zhang 2024).  Patterns of both transient tracers in recent years along the well sampled AR7W line are striking as they both show the deep convection cycle of 2018 but then diverge is opposite directions in recent years (2020-2026).  This is an ideal opportunity to investigate hte utility of CFC12 as a ventilation tracer with a declining atmospheric history.  In tyhe next section this will be assesed using the dervived variables of the TTD method.  
+
+### CFC12 and SF6 Gamma
+```{r Gamma, echo=FALSE}
+library(oce)
+source("analysis/05_ttd.r")
+source("analysis/06_validating_gamma.r")
+```
+Measurements of both cfc12 and sf6 were used to compute gamma, the mean age of the ttd distribution using equations xx and xx (figure xx).  Gamma was compute for both tracers using a surface saturation of 80% and a delta/gamma ratio of 1.8.  A fixed saturation was chosen for simplicity and the value of 80% was used as it was closest to the time varying saturation when gamma was tested under different saturation scenarios (supported documentation).  The delta/gamma ratio has been used and tested in recent studies (Raimondi et al., 2023 and Guo et al., 2026). 
+
+The oldest water mass was NEADW with a range from about 50 years in the 1990s-2000s to 100 years in the 2010s and early 2020s then began to decline reaching 66 years in 2026 whereas sf6 gamma increased to 140 years that same year.  Younger water masses suchsa the DSOW and LSW is also  decreasing in the cfc12 data set where in the sf6 data set these water masses are becoming older in the more recent years (2022-2026). The ventilation of the LSW has been restricted to shallow depths ranging from 500 - 900 meters for this period.  
+
+The utility of the CFC12 measurements as the atmospheric mixing ratio is declining was investigated by calculating the absolute difference between gamma derived from cfc12 and sf6 was computed for different water masses within the Labrador sea.  A bias of sf6 dervived gamma was consitently larger than the cfc12 gamma.  Further, the root mean square error (RMSE) was calculated to assess the magnitude of the two gamma estimates.  From 2022 onwards the RMSE increases with the largest gradient observed in the NEADW water mass.  
+
+
+  
+
+
+### CFC12 and SF6 dervived Anthropogenic Carbon
+Anthropogeic carbon was dervived from both CFC12 and sf6 using equation xx (Figure xx).  The CFC-12-derived Cant inventory shows a general increase from the 1990s through to the mid-2020s. The SF6-derived estimates overlap closely with CFC-12 during their shared period until more recent years where the 2 estimates tend to diverge.  
+
+
+
+
+
+```{r Anthropogenic Carbon (Cant), echo=FALSE}
+library(oce)
+source("analysis/sandbox/plot_inventories.r")
+
+```
+The Labrador Sea anthropogenic carbon inventory increased over the observational period, rising from approximately 110 mol m⁻² in 1992 to approximately 200 mol m⁻² by 2026. Despite differences in the tracer-derived ventilation timescales, Cant inventories calculated using CFC-12- and SF6-derived Gamma values showed generally similar temporal evolution during their overlapping period (2012–2026). Differences between the two estimates were relatively small during the earlier part of the overlap, but increased during the most recent years, with CFC-12-derived inventories exceeding SF6-derived estimates by approximately 20 mol m⁻² in 2025–2026.
+
+
+```{r Apparent Oxygen Utilization and Rates (AOU and AOUR), echo=FALSE}
+library(oce)
+source("analysis/08_compute_AOUR.r")
+
+```
+
+The apparent oxygen utilization describes the oxygen deficite relative to the oxygen saturation concentration calculated using the solubility constants (ref), temperature and salinity.  The largest oxygen deficits occur in the the deeper water masses (NEADW and DSOW), where AOU remain around 40-50 umol kg-1, while AOU in the Labrador sea water (LSW; intermediate and upper) ranges from approximately 17-35 umol kg-1.  AOU increases in all water masses during the early to mid 2000s, then begins to decline around 2006-2012, with a slight increase in the LSW intermediate water mass from 2022 onwards.  
+
+The apparent oxygen utilization rate (AOUR) describes the mean rate of oxygen utilization over the apparent age of the water parcel calculated as AOU divided by the mean transit time (gamma) from the TTD. LSW intermediate and upper AOUR values are relatively high during the earlier part of the time series, with highest values occuring around 2003-2005, followed by a decline towards 2012 and moderately lower values thereafter.  A modest increase occurs during the deep convection event period of the late 2010s.  The deeper water masses (NEADW and DSOW) have higher AOU than the younger LSW water masses but a lower AOUR.  This indicates that teh deeper water masses have accumulated a larger oxygen deficit over their longer apparent ages, hwile the oxygen utilization rate averaged over their lifetime remains relatively low.  In contrast, the younger LSW water masses have been more recently ventilated and exhibit higher apparent oxygen utilization rates over their shorter apparent ages. 
+
+
+## Discussion - 
+
+
+### Uncertanties
+The transit time distribution (TTD) method relies on several assumptions; the TTD is represented by an inverse Gaussian distribution, where the ratio of the width (delta) to the mean age (gamma) of the distribution depends on the mixing characteristics of the water mass and the surface saturation of the transient tracers.  Surface saturations can be represented by either a constant value or a time-varying parametrization (Terenzi et al 2007, Wallace and Lazier 1988, Smethie and Fine 2001, Guo et al., 2006, Raimondi et al 2023).  
 
 A sensitivity analysis was conducted to examine how assumptions regarding tracer saturation and the delta/gamma ratio influence TTD-derived water mass ages.  How changes in the atmospheric history of CFC-12 affected the sensitivity of the derived TTD variables to these assumptions were also investigated.  
 
-## Sensitivity  of Gamma to tracer saturation assumptions
+#### Sensitivity  of Gamma to tracer saturation assumptions
 Two approaches to representing surface tracer saturation were investigates; fixed saturation values (80%, 90%, 100%) and time-varying saturation estimated using the multiple linear regression (MLR) approach of Raimondi et al., (2023).
 
 Three time-varying saturation scenarios were examined; 1) CFC-12 saturation estimated using an MLR model calibrated with CFC-12 saturation observations, 2) SF6 saturation estimated using an MLR model calibrated with SF6 saturation observation and 3) sf6 saturation estimated by applying the coefficients derived from the CFC-12 MLR model to the SF6 observations.  The third provides an additional assessment of the sensitivity of the TTD-derived ages to the choice of saturation parametrization. 
@@ -103,7 +160,7 @@ source("analysis/sandbox/gamma_uncert.r")
 ```
 
 ```{r Gamma f12 table, echo=FALSE}
-source("analysis/00_uncertanty_analysis.r")
+source("analysis/00_uncertainty_analysis.r")
 d_f12_summary
 d_sf6_summary
 ```
@@ -113,71 +170,13 @@ The CFC-12 saturation assumptions produced increasingly different inferred ages 
 For sf6, mean absolute difference in inferred water mass ages were calculated over the full record (n = 13 years).  As observed for the CFC-12, sensitivity to saturation assumptions varied among water masses with the largest differences occurring in NEADW and the smallest in the upper LSW>  the differences between the 80% and 90% saturation scenarios ranges from 1 to 24 years, increasing to 3 - 47 years between the 80% and 100%.  The time-varying saturation scenario produced smaller differences relative to the 80% baseline.  Applying the CFC-12 MLR coefficients to sf6 observations resulted in the smallest differences across all water masses.  
 
 
+#### Sensitivity of Gamma to Delta/gamma mixing ratios 
+To evaluate the sensitivity of the mean ages to the delta/gamma ratio we preformed the calculations with different mixing scenarios (delta/gamma = 1.0 - 2.0) and using the fixed surface saturation of CFC12 and SF6 of 80%, years 1999, 2018 and 2025 were tested.  Overall, the sensitivity of gamma increased with depth for both SF6 and CFC12 gamma derived scenarios.  Sf6 measurements were not introduced until 2012, and therefore the analysis was not available for sf6 in 1999.  In 2018, the magnitude of the separation between the scenarios were quite different between sf6 and cfc12, this was more pronounced in the most recent analysis in 2025.  Therefore the sensitivity to an assumed delta/gamma ration increased with depth and the larges differences occur deep in the water column.  The magnitude of sensitivity varies with time which suggests that the assumed TTD shape is not temporally uniform.  Both transient tracers exhibit similar vertical patterns but the magnitude of the sensitivity to the delta/gamma ratios differs especially in recent years. 
 
-
-# delta/gamma
-"Sensitivity of the inferred mean age and Cant concentrations to the assumed TTD width was evaluated..."
-To evaluate the sensitivity of the mean ages and cant calculations we preformed the calculations with different mixing scenarios (delta/gamma) and different surface saturation of CFC12 and SF6.  
-
-## Results
-### CFC12 and SF6 Measurements
-```{r Measured SF6 Section Results, echo=FALSE}
-library(oce)
-source("analysis/sandbox/plot_sections_sf6.r")
+```{r Delta/Gamma mixing ratios, echo=FALSE}
+source("analysis/00_uncertainty_analysis_mixing.R")
 
 ```
-Figure xx; Section plots of sf6 measurements along the AR7W woce monitoring line, 2012-2026.
-
-```{r Measured SF6 Results, echo=FALSE}
-library(oce)
-source("R/plot_conc.r")
-source("R/deep_conv_yrs.r")
-par(mfrow = c(2,1), mar = c(3, 4, 2, 1) + 0.1)
-d <- read.csv("data/processed/ocads_clean_f12.csv")
-plot_conc(d,"CFC12")
-d <- read.csv("data/processed/ocads_clean_sf6.csv")
-plot_conc(d,"SF6")
-# plot_sections(d)
-
-```
-
-
-Figure xx, plots concentrations of SF6 and CFC12 for 4 watermasses from 1993 - 2026 and 2012 - 2010 for cfc12 adn sf6 respectively, shaded areas indicate convection depth was greater than 1100 meters.  CFC12 has been measured and reported on from 1986-2015 (wallace et al., 19xx, azetsu-scott et al., 2003, 2005, raimondi et al., 2023).  From 2015 onward, CFC-12 concentrations exhibit a decreasing range across the water column, with concentrations among the different water masses becoming increasingly similar. This convergence is consistent with the decline in atmospheric CFC-12 concentrations, which reduces the tracer concentration available to newly ventilated waters and weakens the concentration contrast between recently ventilated and older water masses.  In contrast, sf6 concentrations increase across all water masses between 2012-2026 where the largest increase is observed in the upper LSW. The difference in behaviour of these two tracers in the water column of the central labrador sea, reflect their different atmospheric histories. While, declining atmospheric CFC-12 concentrations have contributed to a narrowing of the concentration range among water masses, the continued atmospheric increase in SF6 supports progressively higher concentrations in newly ventilated waters and throughout the water column.  These measurements highlight the increasing limitations of CFC-12 for resolving recent ventilation.  
-
-```{r Gamma, echo=FALSE}
-library(oce)
-source("analysis/05_ttd.r")
-```
-
-Measurements of both cfc12 and sf6 were used to compute gamma, the mean age of the ttd distribution using equations xx and xx (figure xx).  The oldest water mass is the NEADW which is around 100 years old using both the cfc12 and sf6 data to compute the gamma, however in the sf6 data set this water mass increased to ~140 years.  The DSOW is decreasing in the cfc12 data set but remains steady when using the sf6 data set for the more recent years (2022-2026).  Recently, the ventilation of the LSW has been shut off (references from iy), and the LSW intermediate water can also seen to be increasing in age in the sf6 data but not the cfc12.  The contrast in mean ages computed from both tracers further illustrate that CFC12 may not be a reliable tracer for dating recent ventilation events.  This was investigated by looking at the direction (younger or older) magnitude between the tracers by quantifying the absolute difference between the tracer derived gamma estimates (delta_gama = gamma_sf6 -  gamma_cfc12) and the computing the root mean squared  error (RMSE)  for each water mass for each year.  From 2022 the range of both delta/gamma and rmse increases with the largest gradient observed in the NEADW water mass.  
-
-```{r Gamma Validation, echo=FALSE}
-library(oce)
-source("analysis/06_validating_gamma.r")
-
-```
-Column estimates of Antropogenic carbon agree fairly well (plus minus 4 umol per kg) and start to deviate in there respective estimates of anthropogenic carbon around 2019.  rate of change in the recent years observed in teh sf6 dervived cant observations decresed which is associated with entering a shallow convection cycle (need a ref).  As the observations closely match between teh years 2012-2018, the rest of hte analysis will use gamma from cfc12 from teh time period of 1992 to 2018 and sf6 for 2019 to 2026.
-
-```{r Anthropogenic Carbon (Cant), echo=FALSE}
-library(oce)
-source("analysis/sandbox/plot_inventories.r")
-
-```
-
-
-
-```{r Apparent Oxygen Utilization and Rates (AOU and AOUR), echo=FALSE}
-library(oce)
-source("analysis/08_compute_AOUR.r")
-
-```
-
-The apparent oxygen utilization describes the oxygen deficite relative to the oxygen saturation concentration calculated using the solubility constants (ref), temperature and salinity.  The largest oxygen deficits occur in the the deeper water masses (NEADW and DSOW), where AOU remain around 40-50 umol kg-1, while AOU in the Labrador sea water (LSW; intermediate and upper) ranges from approximately 17-35 umol kg-1.  AOU increases in all water masses during the early to mid 2000s, then begins to decline around 2006-2012, with a slight increase in the LSW intermediate water mass from 2022 onwards.  
-
-The apparent oxygen utilization rate (AOUR) describes the mean rate of oxygen utilization over the apparent age of the water parcel calculated as AOU divided by the mean transit time (gamma) from the TTD. LSW intermediate and upper AOUR values are relatively high during the earlier part of the time series, with highest values occuring around 2003-2005, followed by a decline towards 2012 and moderately lower values thereafter.  A modest increase occurs during the deep convection event period of the late 2010s.  The deeper water masses (NEADW and DSOW) have higher AOU than the younger LSW water masses but a lower AOUR.  This indicates that teh deeper water masses have accumulated a larger oxygen deficit over their longer apparent ages, hwile the oxygen utilization rate averaged over their lifetime remains relatively low.  In contrast, the younger LSW water masses have been more recently ventilated and exhibit higher apparent oxygen utilization rates over their shorter apparent ages. 
-
-
-## Discussion - 
 
 
 ## Data and code access

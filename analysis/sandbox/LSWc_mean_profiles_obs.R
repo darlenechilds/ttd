@@ -13,133 +13,119 @@
 library(akima)
 library(fields)
 library(oce)
+# 
+
+par(mfrow = c(2, 1),
+    mar = c(2, 4, 0.5, 1),
+    oma = c(0, 2, 0, 0))
 
 # Choose tracer
-tracer <- "CFC12"       # "CFC12" or "SF6" 
+tracer <- c( "CFC12","SF6" )
+# png("myplot.png", width = 1600, height = 1400, res = 150)
+for (tr in tracer){
 
 # Load tracer data
-if (tracer == "CFC12") {
-  
+if (tr == "CFC12") {
   d <- read.csv("data/processed/ocads_clean_f12.csv")
   tracer_col <- "CFC12"
   
-} else if (tracer == "SF6") {
-  
+} else if (tr == "SF6") {
   d <- read.csv("data/processed/ocads_clean_sf6.csv")
   tracer_col <- "SF6"
-  
+
+# } else if (tr == "O2") {
+#   d <- read.csv("data/processed/ocads_clean_o2.csv")
+#   tracer_col <- "OXYGEN"
 }
 
-
-# year
 d$yr <- as.numeric(substr(d$DATE, 1, 4))
-
-
-# Calculate theta and density
 d$theta <- swTheta(d$CTDSAL, d$CTDTMP, d$CTDPRS)
 d$rho <- swRho(d$CTDSAL, d$theta, d$CTDPRS)
 
-
 # Get central Labrador Sea
-d <- d[d$LATITUDE > 56 &  d$LATITUDE < 60 &
-    d$LONGITUDE > -54.5 & d$LONGITUDE < -45,]
+d <- d[d$LATITUDE > 56 &  d$LATITUDE < 60 & d$LONGITUDE > -54.5 & d$LONGITUDE < -45,]
 
 # Interpolate tracer onto standard grid
-
-uyr <- unique(d$yr)
-
+uyr <- sort(unique(d$yr))
 s <- NULL
-
-for (i in uyr) {
-  e <- d[d$yr == i, ]
-
+for (yr in uyr) {
+  e <- d[d$yr == yr, ]
   # define grid
-  grid <- expand.grid(
-    lat = seq(56.1, 60, by = 0.05),
-    depth = seq(0, 3600, by = 5)
-  )
-  
-  
+  grid <- expand.grid(lat = seq(56.1, 60, by = 0.05),depth = seq(0, 3600, by = 5))
   # interpolate tracer
-  fit <- Tps(
-    x = cbind(e$LATITUDE, e$CTDPRS),
-    Y = e[[tracer_col]]
-  )
-  
-  grid$map <- predict(
-    fit,
-    cbind(grid$lat, grid$depth)
-  )
-  
-  
+  fit <- Tps(x = cbind(e$LATITUDE, e$CTDPRS),Y = e[[tracer_col]])
+  grid$map <- predict(fit,cbind(grid$lat, grid$depth))
   # convert to matrix
-  z.matrix <- matrix(
-    grid$map,
-    nrow = length(unique(grid$lat)),
-    ncol = length(unique(grid$depth))
-  )
-  
-  
+  z.matrix <- matrix(grid$map,nrow = length(unique(grid$lat)),ncol = length(unique(grid$depth)))
   # compute mean profile
-  tracer_mean <- colMeans(
-    z.matrix,
-    na.rm = TRUE
-  )
-  
-  
+  tracer_mean <- colMeans(z.matrix, na.rm = TRUE  )
   # make output data frame
-  f <- data.frame(
-    yr = i,
-    pressure = unique(grid$depth),
-    tracer = tracer_mean
-  )
-  
-  
+  f <- data.frame(yr = yr, pressure = unique(grid$depth),tracer = tracer_mean)
   s <- rbind(s, f)
 }
 
-
 # Make matrix for plotting
-
-tracer.matrix <- matrix(
-  s$tracer,
-  nrow = length(unique(s$yr)),
-  ncol = length(unique(s$pressure)),
-  byrow = TRUE
-)
+s <- s[order(s$yr, s$pressure), ]
+tracer.matrix <- matrix(s$tracer,
+                        nrow = length(unique(s$yr)),
+                        ncol = length(unique(s$pressure)),
+                        byrow = TRUE)
 
 # Plot
+# cols <- colorRampPalette(c("blue", "white", "red"))(25)
+# cols <- colorRampPalette(c("#081d58","#225ea8","#41b6c4","#a1dab4","#ffffcc"))(25)
+cols <- oceColorsVorticity(100)
 
-# image(
-#   x = unique(s$yr),
-#   y = unique(s$pressure),
-#   z = tracer.matrix,
-#   xlab = "Year",
-#   ylab = "Pressure (dbar)",
-#   main = tracer,
-#   ylim = rev(range(s$pressure))
-# )
-
-
-cols <- colorRampPalette(
-  c("blue", "white", "red")
-)(25)
-
-if (tracer == "CFC12") {
-  units <- "pmol kg-1"
+if (tr == "CFC12") {
+  units <- ("pmol kg-1")
+} else if (tr == "SF6") {
+  units <- ("fmol kg-1")
 } else {
-  units <- "fmol kg-1"
+  units <- ("umol kg-1")
 }
 
-filled.contour(
+
+image.plot(
   x = unique(s$yr),
   y = unique(s$pressure),
   z = tracer.matrix,
   col = cols,
+  xlab = "",
+  ylab = "",
+  # main = paste0(tr, " (", units, ")"),
   ylim = rev(range(s$pressure)),
-  xlim = c(1990,2026),
-  xlab = "Year",
-  ylab = "Pressure (dbar)",
-  main = paste0(tracer, " (", units, ")")
+  xlim = c(1990, 2026),
+  zlim = c(0, 5),
+  legend.lab = units,
+  legend.shrink = 0.8
 )
-  
+
+text(1992, 1500, tr, cex = 1.2)
+
+contour(
+  x = unique(s$yr),
+  y = unique(s$pressure),
+  z = tracer.matrix,
+  add = TRUE,
+  col = "grey30",
+  lwd = 0.6,
+  lty = 1
+)
+
+}
+
+mtext("Pressure (dbar)", side = 2, outer = T, line = 1)
+
+# filled.contour(
+#   x = unique(s$yr),
+#   y = unique(s$pressure),
+#   z = tracer.matrix,
+#   col = cols,
+#   ylim = rev(range(s$pressure)),
+#   xlim = c(1990,2026),
+#   zlim = c(0,5),
+#   xlab = "Year",
+#   ylab = "Pressure (dbar)",
+#   main = paste0(tracer, " (", units, ")")
+# )
+#   

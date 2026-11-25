@@ -15,25 +15,24 @@ earthDist <- function (lon1, lat1, lon2, lat2){
   d <- R * c
   return(d)}
 
-d <- read.csv("data/processed/ocads_clean_f12.csv")  
+d <- read.csv("data/processed/ocads_clean_f12.csv")
+# d <- read.csv("data/processed/ocads_clean_sf6.csv")  
 d <- d[d$LATITUDE < 46 & d$LONGITUDE < -45,]
 d$yr <- substr(d$DATE,1,4)
-plot(d$LONGITUDE, d$LATITUDE)
+# plot(d$LONGITUDE, d$LATITUDE)
 
 
-d <- d[d$yr=="2024",]
+d <- d[d$yr=="2018",]
 long1 <- min(d$LONGITUDE)
 lat1 <- max(d$LATITUDE)
 d$dist <- floor(earthDist(long1,lat1,d$LONGITUDE,d$LATITUDE))
-unique(d$dist)
+
 
 # interpolate Cant profiles in lsw centre
 fit <- Tps(x = cbind(d$dist, d$CTDPRS),Y = d$CFC12)
 grid <- expand.grid(dist = seq(0,400,by=5), depth = seq(0,4700,by=20))
 grid$tracer_map <- predict(fit,cbind(grid$dist, grid$depth))
 z.matrix <- matrix(grid$tracer_map,nrow = length(unique(grid$dist)),ncol = length(unique(grid$depth)))
-
-
 
 # find btm
 max_depth <- aggregate(CTDPRS ~ dist, data = d, FUN = max, na.rm = TRUE)
@@ -45,6 +44,7 @@ filled.contour(
   y = unique(grid$depth),
   z = z.matrix,
   
+  zlim = c(0,4),
   ylim = rev(range(unique(grid$depth))),
   color.palette = colorRampPalette(c(
     "#00204D",
@@ -70,5 +70,6 @@ filled.contour(
   
   xlab = "Distance (km)",
   ylab = "Depth (mbar)",
-  main = "2024 CFC12 (pmol kg-1)"
+  main = "2018 CFC12 (pmol kg-1)"
 )
+

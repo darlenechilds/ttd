@@ -1,0 +1,89 @@
+---
+title: "Ventilation of the Labrador Sea (1992–2026): Trends in Water Mass Age, Anthropogenic Carbon, and Apparent Oxygen Utilization"
+author: "childs"
+date: "`r Sys.Date()`"
+output: html_document
+---
+
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  dev = "png",
+  echo = FALSE, warning=FALSE, message=FALSE
+  
+)
+```
+
+```{r Labrador Sea Chart, echo=FALSE}
+library(oce)
+library(ocedata)
+library(marmap)
+
+source("R/plot_lsw_chart.r")
+d <- read.csv("data/processed/ocads_clean_f12.csv")
+plot_lsw_chart(d)
+```
+
+```{r Gamma f12 Uncertainty, echo=FALSE}
+tr <- "f12"
+source("analysis/sandbox/gamma_uncert.r")
+```
+
+```{r Gamma sf6 Uncertainty, echo=FALSE}
+tr <- "sf6"
+source("analysis/sandbox/gamma_uncert.r")
+```
+
+```{r Gamma f12 table, echo=FALSE}
+source("analysis/00_uncertainty_analysis.r")
+d_f12_summary
+d_sf6_summary
+```
+
+```{r Measured SF6 Section Results, echo=FALSE}
+library(oce)
+source("analysis/sandbox/plot_sections_sf6.r")
+
+```
+
+
+
+```{r Measured SF6 Results, echo=FALSE}
+library(oce)
+source("R/plot_conc.r")
+source("R/deep_conv_yrs.r")
+par(mfrow = c(2,1), mar = c(3, 4, 2, 1) + 0.1)
+d <- read.csv("data/processed/ocads_clean_f12.csv")
+plot_conc(d,"CFC12")
+d <- read.csv("data/processed/ocads_clean_sf6.csv")
+plot_conc(d,"SF6")
+# plot_sections(d)
+
+```
+
+
+Figure xx, plots concentrations of SF6 and CFC12 for 4 watermasses from 1993 - 2026 and 2012 - 2010 for cfc12 adn sf6 respectively, shaded areas indicate convection depth was greater than 1100 meters.  CFC12 has been measured and reported on from 1986-2015 (wallace et al., 19xx, azetsu-scott et al., 2003, 2005, raimondi et al., 2023).  From 2015 onward, CFC-12 concentrations exhibit a decreasing range across the water column, with concentrations among the different water masses becoming increasingly similar. This convergence is consistent with the decline in atmospheric CFC-12 concentrations, which reduces the tracer concentration available to newly ventilated waters and weakens the concentration contrast between recently ventilated and older water masses.  In contrast, sf6 concentrations increase across all water masses between 2012-2026 where the largest increase is observed in the upper LSW. The difference in behavior of these two tracers in the water column of the central labrador sea, reflect their different atmospheric histories. While, declining atmospheric CFC-12 concentrations have contributed to a narrowing of the concentration range among water masses, the continued atmospheric increase in SF6 supports progressively higher concentrations in newly ventilated waters and throughout the water column.  These measurements highlight the increasing limitations of CFC-12 for resolving recent ventilation.  
+```{r Gamma, echo=FALSE}
+library(oce)
+source("analysis/05_ttd.r")
+```
+
+```{r Gamma Validation, echo=FALSE}
+library(oce)
+source("analysis/06_validating_gamma.r")
+
+```
+
+```{r Anthropogenic Carbon (Cant), echo=FALSE}
+library(oce)
+source("analysis/sandbox/plot_inventories.r")
+
+```
+
+
+```{r Apparent Oxygen Utilization and Rates (AOU and AOUR), echo=FALSE}
+library(oce)
+source("analysis/08_compute_AOUR.r")
+
+```
+

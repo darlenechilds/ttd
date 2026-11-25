@@ -48,14 +48,14 @@
    dsow_ave <- aggregate(Gamma ~ yr, data = dsow, FUN = mean)
    
    #plot each water mass
-   plot(surf_ave$yr,surf_ave$Gamma, ylim = c(0, 160), pch = 16, type = "b", main = "CFC-12", xlim = c(1992,2026), xlab = "Year", ylab = "Gamma (years)")
-   deep_conv_yrs()
+   plot(surf_ave$yr,surf_ave$Gamma, ylim = c(0, 150), pch = 16, type = "b", main = "CFC-12", xlim = c(1992,2026), xlab = "Year", ylab = "Gamma (years)")
+   # deep_conv_yrs()
    points(lsw_int_ave$yr,lsw_int_ave$Gamma, pch = 15, type = "b")
    points(neadw_ave$yr,neadw_ave$Gamma,  pch = 17, type = "b")
    points(dsow_ave$yr,dsow_ave$Gamma,  pch = 4, type = "b")
-   legend("topleft",
-          legend = c("LSW_Upper", "LSW_intermediate", "NEADW", "DSOW"),
-          # col = c("black", "blue", "darkgreen", "darkred"),
-          pch = c(16, 15, 17, 4), cex = 0.8,
-          bty = "n")
+   # legend("topleft",
+   #        legend = c("LSW_Upper", "LSW_intermediate", "NEADW", "DSOW"),
+   #        # col = c("black", "blue", "darkgreen", "darkred"),
+   #        pch = c(16, 15, 17, 4), cex = 0.8,
+   #        bty = "n")
  }

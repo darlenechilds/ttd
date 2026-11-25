@@ -9,8 +9,8 @@
 # ==========================================================
 library(oce)
 
-d_f12 <- read.csv("data/results/f12_gamma.csv")
-d <- read.csv("data/results/sf6_gamma.csv")
+d_f12 <- read.csv("data/results/f12_gamma_sat80.csv")
+d <- read.csv("data/results/sf6_gamma_sat80.csv")
 
 #get ar7w line/ centre
 d <- d[d$LATITUDE > 56 & d$LATITUDE < 60,]
@@ -125,20 +125,21 @@ for (i in uyear){
 }
 
   
-par(mfrow = c(2,1), mar = c(3, 4, 2, 1) + 0.1)
+# par(mfrow = c(2,1), mar = c(3, 4, 2, 1) + 0.1)
 
-plot(surf_s$year,surf_s$bias, pch = 16, ylim = c(-40, 50), type = "b", ylab = "Abs. diff. (years)")
+plot(surf_s$year,surf_s$bias, pch = 16, ylim = c(-30, 50), xlim = c(1992,2026), type = "b", ylab = "Abs. diff. (years)")
 points(lsw_int_s$year,lsw_int_s$bias,  col = "black", pch = 15, type = "b")
 points(neadw_s$year,neadw_s$bias, col = "black", pch = 17, type = "b")
 points(dsow_s$year,dsow_s$bias, col = "black", pch = 4, type = "b")
 
-plot(surf_s$year,surf_s$rmse, pch = 16, ylim = c(-30, 70), type = "b", ylab = "rmse")
+plot(surf_s$year,surf_s$rmse, pch = 16, ylim = c(-10, 50), xlim = c(1992,2026), type = "b", ylab = "rmse")
 points(lsw_int_s$year,lsw_int_s$rmse,  col = "black", pch = 15, type = "b")
 points(neadw_s$year,neadw_s$rmse, col = "black", pch = 17, type = "b")
 points(dsow_s$year,dsow_s$rmse, col = "black", pch = 4, type = "b")
-
+# 
 legend("topleft",
        legend = c("LSW_Upper", "LSW_intermediate", "NEADW", "DSOW"),
-       # col = c("black", "blue", "darkgreen", "darkred"),
-       pch = c(16, 15, 17, 4), 
-       bty = "n",cex = 0.7)
+       pch = c(16, 15, 17, 4),
+       bty = "n",cex = 1)
+
+

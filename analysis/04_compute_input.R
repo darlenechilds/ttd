@@ -66,7 +66,7 @@ if (anyNA(d$CT) || anyNA(d$SA)) {
 
 # 3. Choose saturation scenario
 
-scenario <- "sat100"
+scenario <- "sat80"
 
 # Saturation values expressed as percentages
 if (scenario == "sat90") {
