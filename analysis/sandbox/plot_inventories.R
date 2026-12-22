@@ -1,6 +1,8 @@
 source("R/deep_conv_yrs.r")
 # d <- read.csv("data/results/col_inv_o2.csv")
 
+png("output/Cant_inventories_timeseries.png", width = 1800, height = 1800, res = 200)
+
 e <- read.csv("data/results/f12_80gamma_cant_inv.csv")
 f <- read.csv("data/results/sf6_80gamma_cant_inv.csv")
 
@@ -40,3 +42,4 @@ par(mar = c(4, 4, 1, 1))
 plot(s$year,s$rmse, type = "b", pch = 16, ylim = c(-10,30), ylab = "RMSE", xlab = "Year")
 abline(h = 0, lty = 2, col = "grey50")
 
+dev.off()

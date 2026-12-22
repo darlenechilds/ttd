@@ -115,11 +115,11 @@ d$Cstar_f12 <- d$F_f12 * (d$xeff_f12 / 1e12) * 1e12
 
 d$Cstar_sf6 <- d$F_sf6 * (d$xeff_sf6 / 1e12) * 1e15
 
-# 7. Save the reconstructed surface history
-out <- data.frame(yr = d$yr, CFC12 = d$Cstar_f12, SF6 = d$Cstar_sf6)
+# 7. Save the reconstructed surface history for fixed saturations
+# out <- data.frame(yr = d$yr, CFC12 = d$Cstar_f12, SF6 = d$Cstar_sf6)
 
 #cfc12
-# out <- data.frame(yr = d$yr, CFC12 = d$Cstar_f12)
+out <- data.frame(yr = d$yr, CFC12 = d$Cstar_f12)
 #sf6 
 # out <- data.frame(yr = d$yr,  SF6 = d$Cstar_sf6)
 

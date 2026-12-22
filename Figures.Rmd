@@ -66,12 +66,7 @@ Figure xx, plots concentrations of SF6 and CFC12 for 4 watermasses from 1993 - 2
 ```{r Gamma, echo=FALSE}
 library(oce)
 source("analysis/05_ttd.r")
-```
-
-```{r Gamma Validation, echo=FALSE}
-library(oce)
 source("analysis/06_validating_gamma.r")
-
 ```
 
 ```{r Anthropogenic Carbon (Cant), echo=FALSE}

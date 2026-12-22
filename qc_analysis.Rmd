@@ -14,7 +14,7 @@ knitr::opts_chunk$set(echo = TRUE, warning = FALSE, message = FALSE)
 ## Purpose and Approach
 The purpose of this quality-control analysis was to investigate unexpected patterns identified during the calculation of derived tracer metrics and to assess whether these could be attributed to variability or inconsistencies in the CFC-12 and SF₆ measurements. Measurements for this analysis were obtained from the OCADS website and only data flagged "good" were used.   The analysis proceeded in several stages. First, the tracer data were examined using boxplots to identify years, water masses, and depth ranges exhibiting unusual variability or apparent shifts in concentration. Profiles from the central Labrador Sea were then compared across years to determine whether the observed patterns were consistent throughout the water column or localized to particular water masses. Finally, annual calibration slopes were examined to assess whether changes in instrument response or calibration performance could explain the observed temporal patterns. Together, these analyses were used to identify potential sources of systematic variability in the tracer data set and to evaluate their implications for subsequent calculations of derived metrics.
 
-
+Further, oxygen measurements were subjected to the same quality control analysis, data were wrangled from OCADS (urls in appendix xx), filtered so that only the "good" data remained, profiles and boxplots were then used to identify further outliers and systematic shifts.  Systematic shifts were easier to detect as the robustness of the winkler method results in a precision of 0.08 % where as the tracer measurements are about 1-2% accuracy, almost 1.5 orders of magnitude difference between the measurements.  Systematic errors occur mainly in the standardization of the titration reagent, OSIL standards were not introduced until the mid 2010s.  
 
 ### 1. Box Plots
 ```{r Box Plots, echo=FALSE}
@@ -36,6 +36,9 @@ source("analysis/sandbox/profiles_sf6.r")
 CFC12 concentrations in 2022 (red), were aligned in the NEADW water mass (~3000m), but much higher in the surface. Both the 2026 dataset and potentially 2023 dataset may be systematically shifted.  Looking at sf6 profiles from the centre labrador sea for each year compared with the entire data set, there was a sudden decrease in 2025, it was lower than in 2024 and much lower than 2026.
 
 
+
+
+
 ### 4. Calibration data
 Coefficients of determination (R2), were investigated for cfc12 calibration curves.  Historically, a linear regression of the area response verses moles of cfc12 yielded an R2 value of 0.9995+/-0.0005, however in 2022 r2~0.9760, and 2023 r2~0.9733.  Sf6 R2 values for calibration curves have always remained within 0.9995+/-0.0005.  (I need a plot here...)
 
@@ -47,4 +50,38 @@ The same method was applied to the 2023 data however, the r2 was 0.9908 and the 
 library(oce)
 source("analysis/sandbox/boxplot_cfc12.r")
 source("analysis/sandbox/boxplot_sf6.r")
+```
+### OXYGEN cleaning
+Oxygen data from OCADS was wrangled using the same scripts as the tracer data and filtered so that only the data flagged as "good" remained.  
+
+### Oxygen Profiles, OCADS "good" and outliers removed
+```{r Oxygen Profiles, echo=FALSE}
+source("analysis/sandbox/O2_cleaning_plot.r")
+
+```
+
+Profiles for each station for each year were plotted, identified and removed.  The results of teh cleaning can be ovserved in figure xx.  Next, systematic errors were detected by inspecting measurements obtained from the NEADW water mass and filtered to only obtain data from the 2500m - 3000m.  Boxplots, and annual means were computed and plotted to observe potential errors.  Next, a common density range was used to filter teh data further and mean annual oxygen measurements were computed and then compared with annual mean density referenced to teh 2000 dbar to potenitally identify any changes in watermass structure
+```{r Oxygen Profiles, echo=FALSE}
+source("analysis/sandbox/O2_flagging.r")
+
+```
+
+
+
+By comparing the annual means of both oxygen and density (sigma2) for the NEADW water mass it was 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 

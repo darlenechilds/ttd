@@ -12,15 +12,19 @@
 library(oce)
 library(fields)
 
-d <- read.csv("data/results/sf6_cant.csv", stringsAsFactors = F)
+tr <- "CFC12"
 
+if(tr== "CFC12"){
+  d <- read.csv("data/results/f12_80gamma_cant.csv", stringsAsFactors = F)
+} else if(tr== "SF6"){
+  d <- read.csv("data/results/sf6_80gamma_cant.csv", stringsAsFactors = F)
+}
 
 d$theta <- swTheta(d$CTDSAL,d$CTDTMP,d$CTDPRS)
 d$rho <- swRho(d$CTDSAL,d$theta,d$CTDPRS)
 
 # get central labrador sea
 d <- d[d$LATITUDE > 56 & d$LATITUDE < 60 & d$LONGITUDE > -54.5 & d$LONGITUDE < -45, ]
-
 
 uyear <- unique(d$yr)
 s <- NULL
@@ -53,8 +57,17 @@ for (i in uyear){
   }
 s <- as.data.frame(s)
 
-write.csv(s, "data/results/sf6_cant_col_inv.csv", row.names = F)
-source("analysis/sandbox/plot_inventories.r")
+if(tr== "CFC12"){
+  write.csv(s, "data/results/f12_80gamma_cant_inv.csv", row.names = F)
+} else if(tr== "SF6"){
+  write.csv(s, "data/results/sf6_80gamma_cant_inv.csv", row.names = F)
+}
+
+
+
+
+
+
 
 
 

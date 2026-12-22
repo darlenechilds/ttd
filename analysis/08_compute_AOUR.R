@@ -82,9 +82,10 @@ O2_results <- data.frame(
   yr = uyr,
   AOUR_inventory = aour_int
 )
-
-#carbon export mol C m-2 yr-1
-CO2_export <- O2_results$AOUR_inventory/1.45 
+# Convert AOUR to carbon remineralization/export
+# using O2:C = 1.45 (Anderson & Sarmiento, 1994)
+# carbon export mol C m-2 yr-1
+CO2_export <- O2_results$AOUR_inventory / 1.45
 plot(O2_results$yr,CO2_export)
 
 

@@ -13,16 +13,16 @@ d$sigma2 <- swSigma2(d$CTDSAL,d$theta,d$CTDPRS)
 d$sigma0 <- swSigma0(d$CTDSAL,d$theta,d$CTDPRS)
 
 #get water masses
-surf <- d[d$CTDPRS > 10 & d$CTDPRS < 200,]
-lsw_int <- d[d$CTDPRS > 200 & d$CTDPRS < 2000,]
-neadw <- d[d$sigma2 > 36.965 & d$sigma2 < 37.015,]
-dsow <- d[d$CTDPRS > 3480,]
+# surf <- d[d$CTDPRS > 10 & d$CTDPRS < 200,]
+# lsw_int <- d[d$CTDPRS > 200 & d$CTDPRS < 2000,]
+# neadw <- d[d$sigma2 > 36.965 & d$sigma2 < 37.015,]
+# dsow <- d[d$CTDPRS > 3480,]
 
 # # Zou et al 2024
-# surf <- d[d$sigma0 > 27 & d$sigma0 < 27.69 & d$CTDSAL < 34.9,]
-# lsw_int <- d[d$sigma0 > 27.7 & d$sigma0 < 27.8 & d$CTDSAL < 34.9,]
-# neadw <- d[d$sigma0 > 27.81 & d$sigma0 < 27.89,]
-# dsow <- d[d$sigma0 > 27.89,]
+surf <- d[d$sigma0 > 27 & d$sigma0 < 27.69 & d$CTDSAL < 34.9,]
+lsw_int <- d[d$sigma0 > 27.7 & d$sigma0 < 27.8 & d$CTDSAL < 34.9,]
+neadw <- d[d$sigma0 > 27.81 & d$sigma0 < 27.89,]
+dsow <- d[d$sigma0 > 27.89,]
 # 
 
 # 

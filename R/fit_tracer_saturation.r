@@ -48,7 +48,7 @@ fit_tracer_saturation <- function(
   out <- pred[c("yr", "sat_mod")]
   names(out) <- c("yr", paste0(tracer, "_sat_mod"))
   
-  # write.csv(out, output_file, row.names = FALSE)
+  write.csv(out, output_file, row.names = FALSE)
   
   # Return model and data for further analysis
   invisible(list(model = model,fit_data = d_mlr,predictions = pred))

@@ -32,6 +32,12 @@ clean_tracer_cfc12<- function(d) {
                           437830, 437831, 437832, 437833, 437834),]
   d <- d[!d$SAMPNO==515681,]
   
+  # found more while looking at earlier years and computing mean profiles
+  # 1994 - 2 systems one seems to be better preforming than the other... 
+  d <- d[!d$SAMPNO %in% c(140560,140481, 140512, 140513, 140514, 140515, 140516, 140481,140391, 140368),]
+  
+  
+  
   #found while computing gamma
   d <- d[!d$SAMPNO %in% c(437855, 437849, 437854, 437851, 437853, 437852), ]
   d <- d[!is.na(d$CFC12), ]

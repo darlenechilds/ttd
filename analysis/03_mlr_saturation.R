@@ -14,6 +14,7 @@ source("R/get_lsw_f12sat.r")
 source("R/get_lsw_sf6sat.r")
 source("R/get_df12_dt.r")
 source("R/get_dsf6_dt.r")
+source("R/fit_tracer_saturation.r")
 
 # 1. read data
 atm_f12 <- read.csv("data/processed/noaa_f12_atm.csv")
@@ -81,9 +82,8 @@ names(mld4) <- c("yr","mld")
 
 #-------------------------------
 # using tracer function 
-source("R/fit_tracer_saturation.r")
 par(mfrow = c(2,1), mar = c(3, 4, 2, 1) + 0.1)
-# approach a - cfc specific
+# cfc specific
 result_f12 <- fit_tracer_saturation(
   tracer = "f12",
   sat_obs = sat_f12_obs,
@@ -100,25 +100,25 @@ result_f12 <- fit_tracer_saturation(
 # head(result_f12$fit_data)
 # head(result_f12$predictions)
 
-# Approach B - SF6 specific
-# result_sf6 <- fit_tracer_saturation(
-#   tracer = "sf6",
-#   sat_obs = sat_sf6_obs,
-#   dc_dt = sf6_dt,
-#   mld_fit = mld,
-#   mld_pred = mld4,
-#   sat_col = "sf6_sat",
-#   mld_fit_col = "y",
-#   mld_pred_col = "mld",
-#   output_file = "data/intermed/tv_sf6_saturation.csv"
-# )
+# SF6 specific
+result_sf6 <- fit_tracer_saturation(
+  tracer = "sf6",
+  sat_obs = sat_sf6_obs,
+  dc_dt = sf6_dt,
+  mld_fit = mld,
+  mld_pred = mld4,
+  sat_col = "sf6_sat",
+  mld_fit_col = "y",
+  mld_pred_col = "mld",
+  output_file = "data/intermed/tv_sf6_saturation.csv"
+)
 
 # result_sf6$model
 # head(result_sf6$fit_data)
 # head(result_sf6$predictions)
 
 
-# Approach C: use CFC12 coeffients to predict sf6 satruation from obs of atm sf6 and mld
+# CFC12 coeffients to predict sf6 saturation from obs of atm sf6 and mld
 coef_f12 <- coef(result_f12$model)
 pred_sf6 <- merge(mld4,sf6_dt, by = "yr")
 
@@ -127,8 +127,8 @@ pred_sf6$sf6_sat_transferred <-
   coef_f12["dc_dt"] * pred_sf6$dc_dt + 
   coef_f12["mld"] * pred_sf6$mld
 
-# out <- pred_sf6[c("yr", "sf6_sat_transferred")]
-# write.csv(out, "data/intermed/tv_sf6trans_saturation.csv", row.names = FALSE)
+out <- pred_sf6[c("yr", "sf6_sat_transferred")]
+write.csv(out, "data/intermed/tv_sf6trans_saturation.csv", row.names = FALSE)
 
 plot(pred_sf6$yr,pred_sf6$sf6_sat_transferred, type = "b", ylim = c(70, 90), main = "Estimated sf6 saturation with CFC12 coefficients")
 points(sat_sf6_obs$yr,sat_sf6_obs$sf6_sat, col = "blue", pch = 16)

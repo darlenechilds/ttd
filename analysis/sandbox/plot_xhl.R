@@ -15,11 +15,11 @@ earthDist <- function (lon1, lat1, lon2, lat2){
   d <- R * c
   return(d)}
 
-d <- read.csv("data/processed/ocads_clean_f12.csv")
+d <- read.csv("data/processed/ocads_clean_sf6.csv")
 # d <- read.csv("data/processed/ocads_clean_sf6.csv")  
 d <- d[d$LATITUDE < 46 & d$LONGITUDE < -45,]
 d$yr <- substr(d$DATE,1,4)
-# plot(d$LONGITUDE, d$LATITUDE)
+plot(d$LONGITUDE, d$LATITUDE)
 
 
 d <- d[d$yr=="2018",]
